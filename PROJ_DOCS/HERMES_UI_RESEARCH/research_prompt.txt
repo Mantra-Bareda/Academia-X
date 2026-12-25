@@ -1,0 +1,33 @@
+ACADEMIAX COMPREHENSIVE UI/UX RESEARCH & REDESIGN BRIEF
+
+CORE MANDATES & 20 ANTI-SLOP RULES:
+1. Remove purple gradient (no multi-color purple/pink/magenta gradients).
+2. Fix AI glowly (eliminate neon bloom, radial blur halos, box-shadow glows).
+3. No glossy blob (no organic SVG backdrop blur blobs, floating translucent spheres).
+4. No gradient text (solid high-contrast accessible typography only).
+5. No random emoji (use functional SVG Lucide icons).
+6. No pill above headline (ban capsule badges floating redundantly above h1/h2).
+7. Say what it does (clear functional copy, no vague marketing buzzwords).
+8. No hype words (strictly ban "cutting-edge", "revolutionary", "seamless", "next-gen", "ultra", "magic").
+9. Stop centering everything (natural left alignment for data, forms, and administrative controls).
+10. 1 main button not 3 (strict hierarchy: 1 primary CTA per screen, outline/ghost secondary, subtle muted red destructive).
+11. No fake reviews / fake stats (ban vanity SLA chips like "300ms response").
+12. 4-point grid (strict 4px spatial rhythm: 4, 8, 12, 16, 20, 24, 32px).
+13. Not every corner is a pill (border-radius: 6px inputs/badges, 8px buttons, 12px cards. Reserve rounded-full for circular avatars/status dots only).
+14. No Inter fonts (use Plus Jakarta Sans for body/headings, Roboto Mono for tabular data/IDs/money).
+15. Ditch stat banner (remove massive vanity banner counters at top; replace with contextual inline summary cards).
+16. No tiny all caps label (replace uppercase micro-text with legible sentence-case 12px/13px labels).
+17. No icon box in every card (don't stick a rounded pastel square with an icon at the top of every card).
+18. Each card should say something real (meaningful, actionable, database-backed information).
+19. Give one thing worth looking at (1 clear dominant visual hero/focal point per screen).
+20. Stop the bouncing (eliminate spring jitters, infinite bounce animations. Max 150ms calm transitions).
+
+TARGET VISUAL STYLE:
+- Colored Minimalism
+- Flat Design Precision
+- Claymorphism & Soft UI Evolution (matte tactile depth, subtle inner/outer soft elevation, delicate 1px boundary borders, zero glassy blur)
+- Aesthetic, Premium, Highly Accessible (WCAG AA/AAA compliant).
+
+COLOR PALETTE REQUIREMENT (ZERO EYE STRAIN IN BOTH THEMES):
+- Dark Mode: Warm deep slate canvas (#12161F), primary card surface (#19202C), elevated surface (#222B3A), subtle border (rgba(255,255,255,0.08) or #2D3748), soothing forest sage green (#10B981) for attendance/success, calm dusk blue (#3B82F6) for primary actions, warm amber (#F59E0B) for warnings, muted rose (#F43F5E) for danger.
+- Light Mode: Soft porcelain/alabaster warm canvas (#F8FAFC, NOT blinding sterile white), crisp white card surface (#FFFFFF) with warm subtle border (#E2E8F0) and soft-clay diffuse shadow, deep slate ink typography (#0F172A primary, #475569 secondary, #94A3B8 muted).

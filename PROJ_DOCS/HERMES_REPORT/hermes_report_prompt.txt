@@ -1,0 +1,42 @@
+You are an elite academic software engineering researcher and technical writer. 
+Write the complete, highly detailed, technically rigorous chapters for the Bachelor of Engineering (B.E. 2nd Year, CSE) Project Based Learning (PBL) Project Report for:
+
+Project Title: AcademiaX: Intelligent Enterprise Academic Management & AI-Powered Institutional ERP Platform
+University: Mandsaur University, Mandsaur (M.P.), Department of Computer Science & Engineering
+Session: 2025-2026
+Team Members:
+1. Mantra Bareda (Enrollment: 25ENG3CAI1054) - Submitter
+2. Deepika Patidar (Enrollment: 25ENG3CAI1025)
+3. Janvi Mujawadiya (Enrollment: 25ENG3CAI1049)
+Guide: Mr. Dinesh Kumar Salitra
+HOD: Dr. Harish Patidar
+Dean: Dr. Sadananda Prusty
+
+RESEARCH OUTPUT ON DIGITAL PROJECT FILE CREATIVITY:
+To make a digital engineering project file stand out professionally while maintaining academic rigor, the report must include:
+1. High-level architecture blocks and component interactions.
+2. Step-by-step engineering process flowcharts (e.g. cryptographic nonce exchange, assessment evaluation loop).
+3. Data Flow Diagrams (DFD Level 0 Context and DFD Level 1 Subsystems).
+4. Annotated screenshot placeholders with directional pointers and callouts (e.g., arrow pointing to specific UI controls with detailed functional impact).
+5. Comprehensive engineering comparative tables and performance latency benchmarks.
+
+MANDATORY INSTRUCTIONS:
+- Generate all 11 chapters according to the University syllabus structure:
+  Chapter 1: INTRODUCTION (Background, Importance, Scope)
+  Chapter 2: EXISTING SYSTEM / LITERATURE REVIEW (Existing systems, Research papers, Limitations, Comparison table)
+  Chapter 3: PROBLEM STATEMENT (Institutional fragmentation, Attendance proxy, Retention blindspots, Accreditation burden)
+  Chapter 4: OBJECTIVES (Primary engineering goals, Security, AI pedagogy, Dynamic finance)
+  Chapter 5: METHODOLOGY (Agile SDLC, Elicitation, Modular architecture, E2E Playwright validation)
+  Chapter 6: SYSTEM DESIGN (Detailed 3-tier architecture, Flowcharts, DFD Level 0, DFD Level 1, 3NF Relational Schema, Shamir (3,5) Secret Sharing)
+  Chapter 7: IMPLEMENTATION (Tools, Technologies, 10 Core Modules detailed: Auth, Attendance, AI Study Hub, Assessment Portal, Retention Sentinel, OBE Calculator, Dynamic Ledger, TPO Management, Welfare Vouchers, NEP 2020 Credit Engine)
+  Chapter 8: RESULTS AND DISCUSSION (Output Walkthrough with 7 annotated dark-theme screenshots, Pointer Callout explanations, Empirical Latency Benchmarks)
+  Chapter 9: CONCLUSION
+  Chapter 10: FUTURE SCOPE (Multi-modal LLMs for lecture indexing, Soulbound Tokens, Genetic Timetabling)
+  Chapter 11: REFERENCES (IEEE standard citations)
+
+- You MUST insert explicit placeholders for images and creative callouts where visual diagrams, flowcharts, and annotated screenshots belong, using the exact format:
+  [PLACEHOLDER_IMAGE: <Detailed description of diagram or flowchart to be rendered>]
+  [PLACEHOLDER_ANNOTATED_SCREENSHOT: <Name of screen> | ARROW_1: <Element -> Action> | ARROW_2: <Element -> Action> | ARROW_3: <Element -> Action>]
+  [CREATIVE_CALLOUT_BOX: <Title> | <Key Technical Insight>]
+
+Ensure the technical content is deep, accurate, formal, and thorough. Do not abbreviate or use informal slang.

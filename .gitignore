@@ -1,0 +1,49 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies & Build Outputs
+node_modules/
+dist/
+dist-server/
+
+# Runtime SQLite Databases
+data/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+
+# Agent / Tooling Cache
+.hermes/
+.agents/
+
+# Generated Uploads & Runtime Media (keep core sample materials)
+uploads/*
+!uploads/materials/
+uploads/materials/brochure_*.pdf
+
+# Temporary Verification Screenshots & Report Artifacts
+/*.png
+PROJ_DOCS/screenshots/
+PROJ_DOCS/sim_screenshots/
+extracted_template_assets/
+template_converted.docx
+AcademiaX_PBL_Project_Report.docx
+AcademiaX_Viva_Prep_Guide.pdf
+
+# Temporary Scratch Scripts & Prompts
+pass1_prompt.txt
+pass2_prompt.txt
+save_tokens.py
+sms_crm_features_research.md
+sms_crm_gap_analysis.md
+test_concurrent.py
+test_hermes.py
+test_hermes_prompt.txt
+
+# OS / Editor Files
+.DS_Store
+Thumbs.db
+*.log

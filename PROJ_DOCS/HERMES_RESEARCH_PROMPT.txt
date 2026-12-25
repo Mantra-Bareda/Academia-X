@@ -1,0 +1,27 @@
+You are a senior higher-education enterprise architect, university provost advisor, and veteran EdTech systems researcher.
+
+CONTEXT OF ACADEMIA-X (WHAT WE ALREADY HAVE - DO NOT RE-PROPOSE THESE):
+AcademiaX currently has implemented and verified:
+1. Admissions & CRM Pipeline (Leads, stages, dynamic merit score calculation, seat reservations, admission fees, payment gateway verification).
+2. Academics & Grading (Multi-dept, Courses, Subjects, multi-role RBAC for Student, Teacher, HOD, Admin, dynamic CGPA/SGPA, Exam Hall Tickets, Semester exam registration with fee status).
+3. Conflict-Free Timetable & Smart Room Allocation (Room capacities, lab/theory conflicts, faculty double-booking prevention).
+4. Financial ERP & Scholarship Engine (Installment plans, category/merit scholarship waivers, automated late-fee triggers, Tally/SAP JSON/CSV exports).
+5. Digital Document Vault & Instant Certificates (Bonafide, NOC, Character, Course Completion certificates with tamper-evident HMAC-SHA256 signatures and instant public verification QR codes).
+6. Campus Facilities & Services (Hostel room allocations & fee billing, Mess meal-plans & dietary dietary dietary logs, Transport bus routes & GPS tracking).
+7. Corporate Placement & Alumni Mentorship Hub (Placement drives, eligibility filters, ATS resume builder, alumni mentorship scheduling & job referrals).
+
+YOUR MISSION:
+Perform deep, exhaustive, groundbreaking research into:
+1. COMPETITIVE SHORTCOMINGS: Analyze legacy and modern competitors (Ellucian Banner, Workday Student, Salesforce Education Cloud, Oracle PeopleSoft Campus Solutions, PowerSchool, Blackbaud, ERPNext Education). Identify their architectural flaws, usability nightmares, rigid data models, compliance blindspots, and points of acute administrative and student friction.
+2. UNSOLVED REAL-LIFE PROBLEMS: Identify real-life pain points that real universities, colleges, professors, department heads, and students face on a daily basis that NONE of the existing systems solve.
+3. 5 TO 7 ULTRA-UNIQUE USPs (Unique Selling Propositions):
+   Propose 5 to 7 game-changing, highly differentiated capabilities (both AI-driven and specialized algorithmic/operational innovations) that will make AcademiaX radically superior to any system on the market.
+   For each USP, detail:
+   - Problem Statement & Real-world pain
+   - Proposed Innovation & Exact Architecture
+   - Non-AI vs AI synergy (real deterministic algorithms paired with targeted machine intelligence, NOT generic chatbot wrappers)
+   - Value delivered to Students, Faculty, and University Leadership
+4. GENUINE AI INTEGRATION PARADIGM:
+   Outline where AI creates 10x multiplier impact in campus management (e.g., student retention early-warning sentinels, automated compliance & accreditation audits like NAAC/ABET, adaptive curriculum pathways, intelligent workload & burnout forecasting) vs gimmick features to strictly avoid.
+
+Format your response in thorough, structured, executive-ready Markdown with concrete technical details, schema concepts, and workflow descriptions.

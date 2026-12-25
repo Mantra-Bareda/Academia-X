@@ -1,0 +1,314 @@
+You are the Hermes research agent executing the 'deep-blueprint-research' skill.
+
+Project Target Name: Academia-X
+Workspace Directory: D:\Master_Folder\academia-x
+
+User Feature Specifications & Prompt:
+You are the Hermes Test Matrix & API Contract Architect for 'Academia-X'.
+Workspace: D:\Master_Folder\academia-x
+Target Output: PROJ_DOCS/SIMULATION_TEST_MATRIX.md
+
+User Specifications & Prompt:
+# AcademiaX AI — Intelligent College Management & Personalized Learning Platform
+
+Build **AcademiaX AI**, an intelligent College Management and Personalized Learning Platform combining college administration, academic management, analytics, and AI-powered learning assistance across four roles: **Student**, **Faculty**, **Head of Department (HOD)**, and **Administrator**.
+
+Read all attached reference files (`Project Synopsis`, `Project Writeup`, and `design(4).md`) completely and preserve 100% of their features, objectives, and role workflows. Do not invent unrelated ERP modules (no hostel, transport, library barcodes, or payroll).
+
+---
+
+## 1. Domain & Tech Stack Execution Rules
+- **Indian Higher-Education Context:** Use realistic Indian engineering college data across all views, forms, and seeds (Enrollment Numbers, Semesters I–VIII, Departments like CSE/AI, Credits, Internal + End-Semester Marks, CGPA/SGPA, and `₹` INR fee structures).
+- **Runnable Local Stack:** Since the Synopsis and Writeup list different backend options, standardize on a self-contained **Full-Stack TypeScript** architecture (**React 18 + Vite + Tailwind CSS** frontend, **Node.js + Express + TypeScript** backend, and local **SQLite (`better-sqlite3`)** persistence) so the app runs locally on Windows with zero external database setup.
+- **Environment & Realistic Verification:** Scaffold `.env` and `.env.example` containing `PORT=3000`, `JWT_SECRET=`, `GEMINI_API_KEY=`, and `OPENAI_API_KEY=`. Wire real LLM API calls when `GEMINI_API_KEY` or `OPENAI_API_KEY` is set in `.env`, and verify all AI tools, CRUD flows, and dashboards using realistic structured mock responses when keys are blank.
+
+---
+
+## 2. Core USPs & Non-Generic Features (Must Implement)
+Make sure the product stands out from standard college ERPs and generic chat wrappers by implementing these 7 differentiators:
+
+1. **Closed-Loop Academic Telemetry → AI Action Engine:**
+   - Live attendance and marks actively drive UI actions. When a student's attendance drops near `<75%` or internal marks dip in a unit, surface contextual **"Recovery Study Packs"** (1-click revision notes + practice questions for missed topics) for Students and an **Early-Warning Intervention Queue** for Faculty/HODs.
+2. **Faculty-Verified Course Provenance ("Syllabus-Grounded AI"):**
+   - Faculty resource uploads include an **"Approve & Index for Course AI"** toggle. Responses in Personal AI Tutor, AI Notes, and Doubt Resolution display **Source Provenance Pills** citing the exact faculty-approved material/unit vs. general AI explanation.
+3. **Human-in-the-Loop AI Assignment Evaluator Workbench (Faculty):**
+   - Split-screen **Rubric & Evidence Inspector**: student submission on the left (highlighting grammar, formatting, code quality, and similarity signals) and criterion-by-criterion AI suggested marks on the right with inline **Accept / Adjust / Override** controls so faculty retain final grading authority.
+4. **Syllabus & Bloom's Taxonomy Matrix Builder (AI Question Paper Generator):**
+   - Interactive **Unit × Difficulty × Bloom's Level Matrix** with live total-marks balancing that generates three synchronized tabs: **Formatted Question Paper**, **Detailed Marking Scheme**, and **Model Answer Key**.
+5. **Lifecycle-Tracked Smart Doubt Pipeline:**
+   - Every student doubt tracks visible states (`Submitted → AI Drafted from Course Material → Escalated to Faculty → Faculty Verified & Published to Class FAQ`) with 1-click escalation for students and fast draft verification for faculty.
+6. **Predictive Risk Radar & Cohort Drift Analytics (HOD & Admin):**
+   - Prioritized **At-Risk Student Radar** combining attendance velocity, internal exam trends, and pending doubt/assignment flags, with drilldown student drawers and intervention logging.
+7. **Contextual Inline AI Triggers (`Ctrl+K` + Selection Actions):**
+   - Clicking a weak exam topic, missed lecture date, or syllabus unit opens the AI Workspace pre-bound to that exact subject, unit, and user context.
+
+---
+
+## 3. Role-Based Modules & Workflows
+- **Authentication & RBAC:** Login (Email/Enrollment ID + Password), Registration/Activation, Forgot/Reset Password, and strict role-based redirection (`Student`, `Faculty`, `HOD`, `Administrator`).
+- **Student:** Academic overview (CGPA, attendance gauge, Recovery Study Packs), subject-wise attendance tracker, `₹` fee breakdown & receipts, courses & approved study materials, exam results & weak-topic analytics, doubt tracker, and Student AI Tools (Personal AI Tutor, AI Notes Generator, AI Question Generator, Smart Doubt Resolution).
+- **Faculty:** Assigned courses/sections, student roster drawer, fast attendance marking with shortage flags, internal/exam marks entry, resource uploader with **"Approve for Course AI"** toggle, escalated doubt verification queue, and Faculty AI Tools (Lecture Notes Generator, Question Generator, Assignment Evaluator Workbench, Question Paper Matrix Builder).
+- **HOD:** Department KPIs, faculty workload & syllabus progress, semester/section attendance trends, **At-Risk Student Radar** with intervention logging, exam comparison analytics, and department reports.
+- **Administrator:** Student & faculty CRUD + CSV import UI, user account & role management, departments/semesters/courses setup, attendance threshold & `₹` fee policy rules, academic calendar, and institutional notification broadcasts.
+- **Scope Boundary:** Keep full vector-DB RAG infrastructure, multilingual/voice assistants, and AI Career & Skill Advisor marked clearly as **Future Enhancements** (roadmap badges only; do not block Phase 1 delivery).
+
+---
+
+## 4. UI/UX & Dual-Theme Design Rules (`design(4).md`)
+Use **Design 4 — Estilo Deep Learning High-Tech** (`design(4).md`) as the visual foundation with these strict rules:
+- **Typography:** Pair `Plus Jakarta Sans` / `Inter` for UI copy and AI notes with `Roboto Mono` (`tabular-nums`) for metrics, enrollment IDs, marks, timestamps, and code blocks.
+- **Anti-Slop Precision Craft:** Strip landing-page gimmicks (no 3D WebGL, no `scale(1.03)` card zooms, no neon outer glows, no glassmorphism blobs, no emojis—use **Lucide** icons only, no repetitive 3-column equal card grids). Give each of the 4 role dashboards a distinct, asymmetrical layout.
+- **Mandatory Dual Theme (Dark + Light):**
+  - **Dark Theme (Default):** Deep charcoal surfaces (`#121417` / `#1A1A1A` / `#24262B`), crisp `1px` borders, and restrained `#76B900` green + `#00BFFF` cyan accents.
+  - **Light Theme:** Warm/cool neutral off-whites (ban `#FFFFFF` pure white surfaces), crisp slate borders, and contrast-calibrated deeper emerald/teal tokens (WCAG AA `≥ 4.5:1`).
+  - **100% Structural Parity:** Identical layouts, spacing, typography, and components across both themes—switching via CSS variables (`[data-theme="light"]`) persisted in `localStorage` with a header theme toggle.
+
+
+--- Input File: project_synopsis.md ---
+# DEPARTMENT OF COMPUTER SCIENCE & ENGINEERING
+## B.Tech (AI) - III SEMESTER (A)
+### PROJECT SYNOPSIS ASSIGNMENT 1
+
+### 1. Project Title
+AcademiaX AI – Intelligent College Management & Personalized Learning Platform
+
+### 2. Problem Statement
+Traditional college management systems mainly focus on administrative activities such as student records, attendance, fees, courses, and examinations. They provide limited support for personalized academic learning. Faculty may also spend considerable time handling repetitive student queries, preparing learning material, and monitoring academic progress. Students often need quick assistance when they have doubts or difficulty understanding academic topics. Therefore, there is a need for a centralized college management platform that combines academic administration with intelligent AI-based learning assistance.
+
+### 3. Objectives
+* Develop a centralized web-based platform for managing student and academic information.
+* Provide modules for student records, attendance, fees, courses, results, reports, and notifications.
+* Integrate an AI Study Assistant / Personal AI Tutor to answer academic questions and explain concepts.
+* Generate structured study notes and practice questions using AI.
+* Analyze attendance and academic performance to identify students who may require additional support.
+* Reduce repetitive academic and administrative work through intelligent automation.
+* Provide a user-friendly and scalable foundation for future college management and learning services.
+
+### 4. Proposed Solution
+AcademiaX AI is proposed as an intelligent college management and personalized learning platform. The system will provide a centralized dashboard through which student-related academic and administrative information can be managed.
+
+The main management modules will include Student Management, Attendance Management, Fees Management, Course Management, Results & Performance, Reports, and Notifications. An AI Study Assistant will be integrated as the major intelligent component. Students will be able to enter academic questions and receive AI-generated explanations and learning guidance. Additional AI features will include AI Notes Generation, AI Question Generation, and basic attendance/performance risk analysis.
+
+The initial implementation will focus on practical and achievable features. Advanced capabilities such as Retrieval-Augmented Generation (RAG), multilingual/voice assistance, AI career guidance, and advanced predictive analytics can be considered as future enhancements.
+
+### 5. Tools & Technologies Used
+
+| Technology/Tool | Purpose |
+| :--- | :--- |
+| HTML5, CSS / Tailwind CSS | Structure, styling and responsive user interface |
+| React.js + TypeScript | Frontend development and component-based application |
+| Vite | Development and build environment |
+| Python | Backend/FastAPI services |
+| MySQL | Database for persistent college and student records |
+| Generative AI API (e.g., Gemini/OpenAI) | AI Study Assistant, notes and question generation |
+| Lucide React | Interface icons |
+| Visual Studio Code | Development environment |
+
+### 6. Expected Outcome
+The expected outcome is a user-friendly AcademiaX AI platform that combines college management with Al-powered academic assistance. The system will help organize student records, monitor attendance, manage fees and courses, view academic performance, and provide reports and notifications from a centralized interface. The AI Study Assistant will allow students to obtain explanations for academic questions, while AI-based notes and question generation will support self-learning and practice. The project will also provide a foundation for future expansion into a more advanced and scalable educational platform.
+
+### Team Details
+
+| S. No. | Name | Enrollment No. |
+| :--- | :--- | :--- |
+| 1. | Deepika Patidar | 25ENG3CAI1025 |
+| 2 | Mantra Bareda | 25ENG3CAI1054 |
+| 3 | Janvi mujawdiya | 25ENG3CAI1039 |
+
+--- Input File: project_writeup.md ---
+# AcademiaX AI: Intelligent College Management & Personalized Learning Platform
+
+## Project Overview
+AcademiaX AI is an AI-powered College Management and Learning Platform that combines traditional college administration with intelligent academic assistance. Unlike conventional College ERP systems that mainly manage attendance, fees, examinations, and student records, AcademiaX AI integrates Artificial Intelligence to automate academic workflows, enhance teaching efficiency, and provide personalized learning support.
+
+The platform offers role-based dashboards for students, faculty, Heads of Departments (HODs), and administrators, creating a centralized digital ecosystem for managing academics, communication, assessments, and institutional insights.
+
+## Problem Statement
+Traditional college management systems primarily focus on administrative tasks and provide limited academic support. Faculty spend significant time preparing notes, creating question papers, evaluating assignments, and addressing repetitive student queries. Students often lack personalized learning assistance, while administrators have limited visibility into attendance trends and academic performance.
+
+AcademiaX AI addresses these challenges by integrating AI-powered automation, personalized learning, and predictive analytics into everyday academic processes.
+
+## Key Features
+* **AI Notes Generator** – Creates structured lecture notes from topics or uploaded study materials.
+* **AI Question Generator** – Generates MCQs, descriptive questions, coding problems, and assessments with configurable difficulty levels.
+* **AI Assignment Evaluator** – Performs preliminary evaluation of assignments, including grammar, plagiarism, formatting, and code analysis, while keeping final grading under faculty control.
+* **Personal AI Tutor** – Provides course-specific academic assistance using faculty-approved learning resources.
+* **Attendance Risk Predictor** – Identifies students at risk of attendance shortages and sends proactive alerts.
+* **Performance Analytics** – Monitors attendance, assignments, quizzes, and exams to identify academically at-risk students and recommend improvement strategies.
+* **Automatic Question Paper Generator** – Generates balanced examination papers, marking schemes, and model answers.
+* **Smart Doubt Resolution Forum** – Resolves student queries using institutional study materials and forwards unresolved doubts to faculty.
+* **AI Career & Skill Advisor** – Recommends certifications, internships, projects, and career paths based on student performance and interests.
+
+## Technology Stack
+* **Frontend:** React.js, TypeScript, Tailwind CSS
+* **Backend:** Node.js, Express.js
+* **Database:** PostgreSQL / MongoDB
+* **AI & ML:** Python, OpenAI APIs, LangChain, Vector Database (RAG), Scikit-learn
+* **Deployment:** Docker, GitHub, AWS/Vercel
+
+## System Design
+The platform follows a modular architecture consisting of secure authentication, role-based dashboards, academic management modules, AI services, document management, analytics, and notification services. AI capabilities are implemented using Retrieval-Augmented Generation (RAG) and predictive machine learning models to deliver accurate, course-specific assistance.
+
+## Expected Outcomes
+AcademiaX AI reduces administrative workload, improves teaching productivity, and enhances student learning through intelligent automation. Predictive analytics help institutions identify attendance and academic risks early, enabling timely intervention. The platform also serves as a scalable foundation for a modern Educational SaaS solution.
+
+## Future Scope
+Future enhancements include multilingual support, mobile applications, voice-enabled AI assistance, AI-based timetable optimization, parent dashboards, LMS integration, and support for locally hosted AI models.
+
+--- Input File: design(4).md ---
+---
+version: "alpha"
+name: "Estilo Deep Learning High-Tech"
+description: "High-tech AI platform landing page. Ideal for landing pages, modern websites. AI-ready template."
+colors:
+  primary: "#76B900"
+  secondary: "#2A2A2A"
+  tertiary: "#FFFFFF"
+  neutral: "#4A4A4A"
+  surface: "#00BFFF"
+  accent: "#BDBDBD"
+typography:
+  h1:
+    fontFamily: Roboto Mono
+    fontSize: 2.5rem
+    fontWeight: 700
+  body-md:
+    fontFamily: Roboto Mono
+    fontSize: 1rem
+    fontWeight: 400
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.neutral}"
+    padding: 12px
+---
+
+## Overview
+
+High-tech AI platform landing page. Ideal for landing pages, modern websites. AI-ready template. The visual language of AI didn't emerge from design studios. It came from research papers. NVIDIA's green-black palette and angular geometry became shorthand for 'computational power' long before anyone thought to codify it. DeepMind went the other direction — clean, almost clinical whites with those signature node-and-edge diagrams that made neural architectures feel tangible. Both approaches worked because they solved the same problem: how do you make invisible intelligence visible?
+
+Neural network diagrams crossed over from technical documentation into brand identity somewhere around 2016. Suddenly every ML startup had interconnected nodes in their hero section. The good ones abstracted it — subtle, geometric, suggestive of complexity without being literal. The bad ones looked like textbook figures with a gradient slapped on.
+
+What solidified was an 'intelligence aesthetic': dark backgrounds suggesting depth, accent colors that pulse or glow (implying activity), and typography that leans monospace or geometric sans. It's a language that says 'something is thinking here.' The best implementations feel alive without being noisy — restrained motion, data-driven animation, interfaces that breathe.
+
+- Density: 5/10 — Balanced
+- Variance: 4/10 — Moderate
+- Motion: 8/10 — Cinematic
+
+- **Style:** High-Tech, Dark, Professional
+- **Keywords:** AI, deep learning, accelerated computing, neural networks, data science, futuristic, powerful, precise, dark mode
+- **Era:** 2026+ AI Dominance
+- **Light/Dark:** ✗ No / ✓ Full
+
+## Colors
+
+- **Verde Vibrante** (#76B900) — Primary surface or dominant color
+- **Carvão** (#2A2A2A) — Secondary surface or text color
+- **Branco Puro** (#FFFFFF) — Light surface, card backgrounds
+- **Cinza Frio** (#4A4A4A) — Secondary text, borders, muted elements
+- **Azul Elétrico** (#00BFFF) — Secondary accent
+- **Cinza Claro** (#BDBDBD) — Secondary text, borders, muted elements
+- **Preto Profundo** (#1A1A1A) — Primary background surface
+- **Verde Circuito** (#6EFA5F) — Success states, positive indicators
+
+
+## Typography
+
+- **Display / Hero:** Roboto Mono — Weight 700, tight tracking, used for headline impact
+- **Body:** Roboto Mono — Weight 400, 16px/1.6 line-height, max 72ch per line
+- **UI Labels / Captions:** Roboto Mono — 0.875rem, weight 500, slight letter-spacing
+- **Monospace:** Roboto Mono — Used for code, metadata, and technical values
+
+Scale:
+- Hero: clamp(2.5rem, 5vw, 4rem)
+- H1: 2.25rem
+- H2: 1.5rem
+- Body: 1rem / 1.6
+- Small: 0.875rem
+
+
+## Layout
+
+- **Grid:** CSS Grid primary. Max-width containment: 1280px centered with 1.5rem side padding.
+- **Spacing rhythm:** Balanced. Base unit: 0.5rem (8px).
+- **Section vertical gaps:** clamp(4rem, 8vw, 8rem).
+- **Hero layout:** Split-screen (text left, visual right).
+- **Feature sections:** Zig-zag alternating text+image rows. No 3-equal-columns.
+- **Mobile collapse:** All multi-column layouts collapse below 768px. No horizontal overflow.
+- **z-index contract:** base (0) / sticky-nav (100) / overlay (200) / modal (300) / toast (500).
+
+
+## Elevation & Depth
+
+Animações de redes neurais, visualização de fluxo de dados, brilhos sutis, gradientes suaves, tipografia técnica, elementos 3D interativos (WebGL), micro-interações precisas.
+
+- **Physics:** Spring — stiffness 120, damping 20. Confident, weighted transitions.
+- **Entry animations:** Fade + translate-Y (16px → 0) over 540ms ease-out. Staggered cascades for lists: 120ms between items.
+- **Hover states:** Scale(1.03) + shadow lift over 200ms.
+- **Page transitions:** Fade + slide (300ms).
+- **Performance:** Only transform and opacity animated. No layout-triggering properties.
+
+
+## Shapes
+
+Base corner radius: 8px. See rounded tokens in front matter for the full scale.
+
+
+## Components
+
+- **Primary Button:** Subtly rounded (0.5rem) shape. Accent color fill. Hover: 8% darken + subtle lift shadow. Active: -1px translate tactile press. Font weight 600. No outer glows.
+- **Secondary / Ghost Button:** Outline variant. 1.5px border in muted color. Text in primary color. Hover: subtle background fill.
+- **Cards:** Subtly rounded (0.5rem) corners. Surface background. Subtle shadow (0 2px 12px rgba(0,0,0,0.06)). 1px border stroke.
+- **Inputs:** Label above input. 1px border stroke. Focus ring: 2px accent color offset 2px. Error text below in semantic red. No floating labels.
+- **Navigation:** Primary surface background. Active item: accent color indicator. Font weight 500 when active.
+- **Skeletons:** Shimmer animation matching component dimensions. No circular spinners.
+- **Empty States:** Icon-based composition with descriptive text and action button.
+
+
+## Do's and Don'ts
+
+- No emojis in UI — use icon system only (Lucide, Heroicons)
+- No pure white (#FFFFFF) backgrounds — use off-white or dark surfaces
+- No oversaturated accent colors (saturation cap: 80%)
+- No 3-column equal-width feature layouts — use zig-zag or asymmetric grid
+- No `h-screen` — use `min-h-[100dvh]`
+- No AI copywriting clichés: "Elevate", "Seamless", "Unleash", "Next-Gen"
+- No broken external image links — use picsum.photos or inline SVG
+- No generic lorem ipsum in demos
+
+- Do Animações de rede neural
+- Do Brilho verde sutil
+- Do Layout escuro e profissional
+- Do Tipografia técnica
+- Do Elementos 3D
+- Do Foco em IA e dados.
+
+
+## Use Case
+
+Landing pages, Modern websites
+
+<!-- Source: https://designmd.app/library/estilo-deep-learning-high-tech · designmd.app -->
+
+
+Instructions:
+1. Research all feature test scenarios (Happy Path, Boundary/Edge Cases, and Network/API Error Handling).
+2. Detail every external API contract for detected services (e.g. Telegram Bot API /sendMessage, Stripe, OpenAI).
+3. Output the comprehensive markdown test matrix.
+
+CRITICAL EXECUTION & PACING RULES:
+1. Conduct research strictly for 'Academia-X'. Do NOT describe or research ForgeLoop itself.
+2. Execute 3 to 5 targeted, high-impact web searches (key competitors, API documentation, 2026 industry standards). Do NOT run endless individual sub-searches (e.g. no searching separately for every competitor's Reddit complaints). Group competitor queries into 1-2 searches.
+3. Do NOT run external format conversion checks (no pandoc, no docx). Focus purely on clean markdown files in PROJ_DOCS/.
+4. WRITE PROJ_DOCS/RESEARCH_REPORT.md FIRST immediately after your initial 3-5 searches.
+5. In Section 3 (Competitor Landscape), identify real commercial or open-source competitor tools solving similar problems (e.g. for subscription trackers: Rocket Money, Bobby, Subby, PocketGuard).
+6. In Section 7, explicitly list all required environment variables requested: TELEGRAM_BOT_TOKEN, OPENAI_API_KEY, GEMINI_API_KEY, STRIPE_SECRET_KEY, DATABASE_URL, JWT_SECRET.
+7. In Section 9 (Research Sources & References), include AT LEAST 3 REAL https:// URLs verifying documentation, competitor sites, or API specifications.
+8. In Section 1-8, write short, scannable bullet points (1-2 lines max).
+9. After PROJ_DOCS/RESEARCH_REPORT.md is written, generate complete specifications in PROJ_DOCS/:
+   - PROJ_DOCS/PRD.md
+   - PROJ_DOCS/TRD.md
+   - PROJ_DOCS/UI_SPEC.md
+   - PROJ_DOCS/BUILD_RULES.md
+   - PROJ_DOCS/IMPLEMENTATION_PLAN.md (with atomic single-session phases and - [ ] checkboxes)
+10. Strict Directory Boundary: Do not touch or modify any files outside D:\Master_Folder\academia-x. Never touch or create files inside ForgeLoop.

@@ -1,0 +1,32 @@
+You are an expert researcher in Higher Education ERP, Student Information Systems (SIS), Student Management Systems (SMS), and Higher Ed CRM software (like Ellucian Banner, Workday Student, Salesforce Education Cloud, Slate by Technolutions, Oracle PeopleSoft Campus Solutions, Anthology, PowerSchool, Jenzabar, ERPNext Education).
+
+Conduct comprehensive, exhaustive research on all features, capabilities, modules, user roles, access rights, portals, and workflows that a modern Student Management System & Student CRM must have.
+
+Break down your findings and generate an EXHAUSTIVE list containing AT LEAST 100+ distinct, concrete features across the following functional areas:
+1. Lead Capture, Admissions & Student Recruitment CRM
+2. Student Onboarding, Enrollment & KYC Verification
+3. Program, Course, Curriculum & Academic Regulations Management
+4. Timetable, Scheduling & Classroom / Lab Resource Allocation
+5. Attendance Tracking, AICTE / UGC Norms & Biometric / RFID Integration
+6. Faculty Portal, Teaching Workload & Lesson Planning
+7. Continuous Assessment, CIE Marks, Grading Schemes & CGPA / SGPA Calculation
+8. Examination Management (Form filling, Hall Tickets / Admit Cards, Seating arrangements, Center allocation)
+9. Examination Results, Grade Cards, Transcripts & Degree Certificate Generation (with anti-tamper QR/verification)
+10. Fee Management, Financial Ledger, Invoicing, Online Payment Gateways, Installments & Scholarships
+11. Student Self-Service Portal & Mobile Experience (Profile, Academic History, Requests)
+12. HOD & Academic Leadership Dashboards (Curriculum pacing, Faculty evaluation, Risk detection)
+13. Student Support, Helpdesk, Ticketing & Academic Counseling / Interventions
+14. Placement, Career Services, Internship & Alumni Management
+15. Hostel, Accommodation & Mess Management
+16. Library Management System (ILS) with RFID & Borrowing quotas
+17. Transport & Campus Fleet Tracking
+18. Disciplinary Records, Anti-Ragging Committee & Grievance Redressal
+19. Document Management Vault (DigiLocker / Document verification, Bonafide certificates, NOCs)
+20. Multi-Channel Communication Engine (SMS, WhatsApp, Email, Push notifications)
+21. Institutional Accreditation & Compliance Reporting (NAAC, NBA, AICTE, NIRF)
+22. System Administration, Role-Based Access Control (RBAC), Security, Audit Logs & GDPR/FERPA Compliance
+
+Please write out the complete, detailed research report and save it to the file:
+d:\Master_Folder\academia-x\sms_crm_features_research.md
+
+Make sure every single feature is clearly numbered (from 1 to 100+) with a short description and the user roles (Student, Faculty, HOD, Admin, Accounts, etc.) who use or access it.

@@ -1,0 +1,96 @@
+{
+  "id": "sim-1794925181292",
+  "workspacePath": "D:\\Master_Folder\\academia-x",
+  "startedAt": "2026-11-17T14:19:40.815Z",
+  "completedAt": "2026-11-17T14:19:41.292Z",
+  "durationMs": 477,
+  "passed": true,
+  "score": 100,
+  "summary": {
+    "totalScenarios": 3,
+    "passedScenarios": 3,
+    "failedScenarios": 0,
+    "skippedScenarios": 0,
+    "totalTrafficRequests": 0,
+    "totalAssertions": 6
+  },
+  "viewportsTested": [
+    "desktop",
+    "tablet",
+    "mobile"
+  ],
+  "steps": [
+    {
+      "stepId": "VP-DESKTOP",
+      "testCaseId": "RESPONSIVE-VIEWPORT",
+      "name": "Responsive Viewport Check: DESKTOP (1280×800)",
+      "category": "responsive",
+      "viewport": "desktop",
+      "status": "passed",
+      "durationMs": 161,
+      "actionsPerformed": [
+        "Resize to 1280x800",
+        "Verify layout and capture evidence"
+      ],
+      "assertionsChecked": [
+        "Zero page errors",
+        "Responsive viewport rendering clean"
+      ],
+      "screenshotPath": "PROJ_DOCS/sim_screenshots/viewport_desktop.png"
+    },
+    {
+      "stepId": "VP-TABLET",
+      "testCaseId": "RESPONSIVE-VIEWPORT",
+      "name": "Responsive Viewport Check: TABLET (768×1024)",
+      "category": "responsive",
+      "viewport": "tablet",
+      "status": "passed",
+      "durationMs": 94,
+      "actionsPerformed": [
+        "Resize to 768x1024",
+        "Verify layout and capture evidence"
+      ],
+      "assertionsChecked": [
+        "Zero page errors",
+        "Responsive viewport rendering clean"
+      ],
+      "screenshotPath": "PROJ_DOCS/sim_screenshots/viewport_tablet.png"
+    },
+    {
+      "stepId": "VP-MOBILE",
+      "testCaseId": "RESPONSIVE-VIEWPORT",
+      "name": "Responsive Viewport Check: MOBILE (375×667)",
+      "category": "responsive",
+      "viewport": "mobile",
+      "status": "passed",
+      "durationMs": 92,
+      "actionsPerformed": [
+        "Resize to 375x667",
+        "Verify layout and capture evidence"
+      ],
+      "assertionsChecked": [
+        "Zero page errors",
+        "Responsive viewport rendering clean"
+      ],
+      "screenshotPath": "PROJ_DOCS/sim_screenshots/viewport_mobile.png"
+    }
+  ],
+  "screenshots": [
+    {
+      "viewport": "desktop",
+      "label": "DESKTOP Viewport (1280×800)",
+      "relativePath": "PROJ_DOCS/sim_screenshots/viewport_desktop.png"
+    },
+    {
+      "viewport": "tablet",
+      "label": "TABLET Viewport (768×1024)",
+      "relativePath": "PROJ_DOCS/sim_screenshots/viewport_tablet.png"
+    },
+    {
+      "viewport": "mobile",
+      "label": "MOBILE Viewport (375×667)",
+      "relativePath": "PROJ_DOCS/sim_screenshots/viewport_mobile.png"
+    }
+  ],
+  "trafficRecords": []
+}

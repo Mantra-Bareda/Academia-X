@@ -1,0 +1,147 @@
+﻿
+> sms_crm_features_research.md:7:## Domain 1: Admissions & Student Recruitment CRM
+  sms_crm_features_research.md:8:
+  sms_crm_features_research.md:9:### Feature 1: Multi-Channel Lead Capture & Agent Attribution Engine
+  sms_crm_features_research.md:10:- **Domain**: Admissions & Student Recruitment CRM
+  sms_crm_features_research.md:11:- **Target Roles**: Admissions Officers, Channel Partner Managers
+  sms_crm_features_research.md:12:- **Functionality**: Automatically ingests multi-channel inquiries from Meta ads, 
+website forms, and WhatsApp APIs while evaluating referral parameters to assign leads to certified educational 
+consultants. The system instantly logs attribution ledgers and triggers context-aware WhatsApp auto-responders to 
+maintain high applicant engagement.
+  sms_crm_features_research.md:13:- **Key Workflow / Data Entities**: 1. Webhook triggers from Meta/WhatsApp API -> 2. 
+CRM parses payload, matching UTM parameters or referral codes to Consultant Entity -> 3. System creates Lead Entity 
+and writes commission attribution record to Agent Ledger -> 4. Twilio/Meta Cloud API dispatches automated confirmation 
+template via SMS/WhatsApp.
+  sms_crm_features_research.md:14:
+  sms_crm_features_research.md:15:### Feature 2: Dynamic Merit List Generation & Multi-Criteria Scoring Matrix
+  sms_crm_features_research.md:16:- **Domain**: Admissions & Student Recruitment CRM
+  sms_crm_features_research.md:17:- **Target Roles**: Admissions Committee, Academic Directors
+  sms_crm_features_research.md:18:- **Functionality**: Aggregates verified academic transcripts, entrance exam scores, 
+and institutional reservation quotas to compute weighted composite scores and generate automated ranking lists. The 
+engine locks finalized tiers and publishes secure, interactive rank cards directly to the applicant portal.
+  sms_crm_features_research.md:19:- **Key Workflow / Data Entities**: 1. Application status transitions to 'Verified' 
+-> 2. Scoring Engine queries Applicant Profile and Exam Score entities -> 3. System computes Weighted Score based on 
+Program Matrix -> 4. Engine generates immutable Merit List Entity and updates Applicant Portal status.
+  sms_crm_features_research.md:20:
+  sms_crm_features_research.md:21:### Feature 3: Automated Seat Allocation & Multi-Round Counseling Engine
+  sms_crm_features_research.md:22:- **Domain**: Admissions & Student Recruitment CRM
+  sms_crm_features_research.md:23:- **Target Roles**: Registrar, Counseling Coordinators
+  sms_crm_features_research.md:24:- **Functionality**: Orchestrates seat allotment algorithms across sequential 
+counseling rounds based on applicant merit rank, structural preferences, and real-time seat matrix availability. It 
+issues provisional allotment letters with strict acceptance deadlines, automatically executing seat rollover logic if 
+offers lapse.
+  sms_crm_features_research.md:25:- **Key Workflow / Data Entities**: 1. Counseling Round configuration activated -> 
+2. Allocation engine matches Merit List Entity with Program Seat Matrix -> 3. Provisional Seat Offer Entity generated 
+and dispatched -> 4. Applicant response triggers either Fee Payment generation or Seat Rollover logic.
+  sms_crm_features_research.md:26:
+  sms_crm_features_research.md:27:### Feature 4: Secure Fee Payment Gateway & Ledger Reconciliation Module
+  sms_crm_features_research.md:28:- **Domain**: Admissions & Student Recruitment CRM
+  sms_crm_features_research.md:29:- **Target Roles**: Finance Officers, Bursars
+  sms_crm_features_research.md:30:- **Functionality**: Processes application and registration fees via multi-gateway 
+payment integrations with real-time webhook listeners for instantaneous financial reconciliation. Successful 
+settlements automatically generate cryptographically signed receipts and advance the applicant's status within the 
+enrollment pipeline.
+  sms_crm_features_research.md:31:- **Key Workflow / Data Entities**: 1. Applicant initiates checkout on portal -> 2. 
+Gateway API returns payment session token -> 3. Webhook listener receives transaction success/failure callback -> 4. 
+Financial Ledger Entity updated and Application Status Entity promoted.
+  sms_crm_features_research.md:32:
+  sms_crm_features_research.md:33:### Feature 5: Interactive Digital Brochure & Engagement Analytics Pipeline
+  sms_crm_features_research.md:34:- **Domain**: Admissions & Student Recruitment CRM
+  sms_crm_features_research.md:35:- **Target Roles**: Marketing Directors, Student Counselors
+  sms_crm_features_research.md:36:- **Functionality**: Delivers personalized, dynamic digital brochures customized 
+with applicant-specific program structures, tuition fees, and scholarship eligibility criteria upon initial inquiry 
+submission. The system tracks granular reading metrics to dynamically adjust lead-scoring tiers and alert human 
+counselors of high-intent prospects.
+  sms_crm_features_research.md:37:- **Key Workflow / Data Entities**: 1. Inquiry profile created -> 2. Dynamic 
+template engine compiles personalized PDF Asset -> 3. Secure encrypted link sent via email/WhatsApp -> 4. Engagement 
+tracking pixel logs read activity to Interaction Log Entity, updating Lead Temperature score.
+  sms_crm_features_research.md:38:
+  sms_crm_features_research.md:39:---
+  sms_crm_features_research.md:40:
+> sms_crm_features_research.md:41:## Domain 2: KYC, Onboarding & Student Enrollment
+  sms_crm_features_research.md:42:
+  sms_crm_features_research.md:43:### Feature 6: National ID e-KYC & DigiLocker Credential Verification Gateway
+  sms_crm_features_research.md:44:- **Domain**: KYC, Onboarding & Student Enrollment
+  sms_crm_features_research.md:45:- **Target Roles**: Admissions Officer, Compliance Auditor, Incoming Student
+  sms_crm_features_research.md:46:- **Functionality**: Authenticates student identity via real-time UIDAI/National ID 
+e-KYC and pulls verified prior academic transcripts directly from DigiLocker APIs. Automatically compares extracted 
+demographic and grade data against admission criteria to flag discrepancies before manual review.
+  sms_crm_features_research.md:47:- **Key Workflow / Data Entities**: 1. Student submits National ID number and grants 
+DigiLocker consent. 2. Gateway fetches e-KYC XML and DigiLocker XML certificates. 3. System runs rule-based validation 
+engine matching names and scores. 4. Entities: `EKYC Record`, `DigiLocker Certificate`, `Verification Audit Log`.
+  sms_crm_features_research.md:48:
+  sms_crm_features_research.md:49:### Feature 7: Biometric Capture & Smart-Chip ID Card Provisioning Pipeline
+  sms_crm_features_research.md:50:- **Domain**: KYC, Onboarding & Student Enrollment
+  sms_crm_features_research.md:51:- **Target Roles**: Campus Security Administrator, IT Operations Manager, Enrolled 
+Student
+  sms_crm_features_research.md:52:- **Functionality**: Captures enterprise-grade fingerprint and facial biometric 
+templates during physical/virtual check-in and encodes them onto encrypted smart-chip ID cards. Synchronizes biometric 
+hashes with access control gateways for seamless campus turnstile and library entry.
+  sms_crm_features_research.md:53:- **Key Workflow / Data Entities**: 1. Student completes capture via SDK-integrated 
+biometric scanners. 2. System generates ISO/IEC compliant biometric minutiae templates. 3. Smart-chip serialization 
+payload is transmitted to the physical card printer and access control DB. 4. Entities: `Biometric Template`, 
+`Smart-Chip Profile`, `Access Control Record`.
+  sms_crm_features_research.md:54:
+  sms_crm_features_research.md:55:### Feature 8: Automated PRN Generation, Roll Number Assignment & Guardian Profile 
+Linkage
+  sms_crm_features_research.md:56:- **Domain**: KYC, Onboarding & Student Enrollment
+  sms_crm_features_research.md:57:- **Target Roles**: Registrar, Accounts Officer, Parent/Guardian
+  sms_crm_features_research.md:58:- **Functionality**: Dynamically generates unique Permanent Registration Numbers 
+(PRNs) and programmatic roll numbers based on institutional taxonomy upon fee clearance. Concurrently establishes 
+verified parent/guardian relational profiles with secure portal access rights.
+  sms_crm_features_research.md:59:- **Key Workflow / Data Entities**: 1. Payment confirmation triggers enrollment 
+finalization event. 2. Core engine allocates sequential/hashed PRN and department roll numbers. 3. Guardian KYC 
+metadata is linked to student profile with role-based dashboard permissions. 4. Entities: `PRN Sequence`, `Roll Number 
+Registry`, `Guardian Profile`, `Relational Link`.
+  sms_crm_features_research.md:60:
+  sms_crm_features_research.md:61:### Feature 9: Regulatory Compliance & Health History Lifecycle Management
+  sms_crm_features_research.md:62:- **Domain**: KYC, Onboarding & Student Enrollment
+  sms_crm_features_research.md:63:- **Target Roles**: Student Welfare Officer, Medical Director, Legal Compliance 
+Officer
+  sms_crm_features_research.md:64:- **Functionality**: Collects and verifies digitally signed anti-ragging affidavits 
+alongside encrypted confidential medical history records. Flags chronic conditions or allergy risks for campus health 
+center review while archiving legal compliance tokens for audit readiness.
+  sms_crm_features_research.md:65:- **Key Workflow / Data Entities**: 1. Student uploads notarized anti-ragging 
+document and completes encrypted health questionnaire. 2. System validates digital signatures against regulatory 
+authority standards. 3. Health data routes to clinic module with access restrictions; compliance tokens store in audit 
+store. 4. Entities: `Anti-Ragging Affidavit`, `Medical History Record`, `Compliance Token`.
+  sms_crm_features_research.md:66:
+  sms_crm_features_research.md:67:### Feature 10: Unified Onboarding State-Machine & Progress Checklist Tracker
+  sms_crm_features_research.md:68:- **Domain**: KYC, Onboarding & Student Enrollment
+  sms_crm_features_research.md:69:- **Target Roles**: Admissions Director, Student Success Coordinator, Incoming 
+Student
+  sms_crm_features_research.md:70:- **Functionality**: Orchestrates the entire multi-step enrollment journey through a 
+deterministic state-machine that enforces sequential completion of KYC, fees, and document uploads. Provides real-time 
+visibility via a personalized dashboard tracking pending tasks and automated reminder triggers.
+  sms_crm_features_research.md:71:- **Key Workflow / Data Entities**: 1. System initializes state machine upon offer 
+acceptance. 2. Student completes modular tasks (e.g., e-KYC, affidavit) unlocking subsequent milestones. 3. Success 
+coordinators monitor aggregate bottleneck analytics via real-time progress matrices. 4. Entities: `Onboarding State 
+Machine`, `Task Checklist Item`, `Milestone Log`.
+  sms_crm_features_research.md:72:
+  sms_crm_features_research.md:73:---
+  sms_crm_features_research.md:74:
+  sms_crm_features_research.md:75:## Domain 3: Program, Curriculum & Academic Regulations
+  sms_crm_features_research.md:76:
+  sms_crm_features_research.md:77:### Feature 11: Automated CO-PO Attainment Matrix & NBA/ABET Accreditation Engine
+  sms_crm_features_research.md:78:- **Domain**: Program, Curriculum & Academic Regulations
+  sms_crm_features_research.md:79:- **Target Roles**: Curriculum Committee Chair, Quality Assurance Director, 
+Department Head
+  sms_crm_features_research.md:80:- **Functionality**: Automatically computes direct and indirect Course Outcome (CO) 
+to Program Outcome (PO) attainment levels using weighted assessment rubrics and student performance data. Generates 
+self-populating compliance matrices and gap-analysis reports mapped directly to NBA, ABET, and NAAC criteria.
+  sms_crm_features_research.md:81:- **Key Workflow / Data Entities**: 1. Instructors map continuous assessment rubrics 
+to COs during syllabus creation. 2. Final grades and formative assessments flow into the calculation engine. 3. System 
+computes attainment scores against preset target benchmarks. 4. Quality directors review automated accreditation 
+tables and flag deficient POs. Entities: *Course, CourseOutcome, ProgramOutcome, AssessmentRubric, AttainmentRecord, 
+AccreditationMatrix*.
+  sms_crm_features_research.md:82:
+  sms_crm_features_research.md:83:### Feature 12: NEP 2020 Multidisciplinary Bucket & Academic Bank of Credits (ABC) 
+Validator
+  sms_crm_features_research.md:84:- **Domain**: Program, Curriculum & Academic Regulations
+  sms_crm_features_research.md:85:- **Target Roles**: Academic Registrar, Dean of Academic Affairs, Student Advisor
+  sms_crm_features_research.md:86:- **Functionality**: Enforces Choice Based Credit System (CBCS) and NEP 2020 rules 
+by dynamically validating student credit accumulation across major, minor, vocational, and multidisciplinary baskets. 
+Integrates with national digital repositories to auto-verify and ingest external credits into institutional degree 
+audits.
+
+

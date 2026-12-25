@@ -1,0 +1,91 @@
+﻿
+> sms_crm_features_research.md:109:## Domain 4: Timetable Scheduling & Resource Allocation
+  sms_crm_features_research.md:110:
+  sms_crm_features_research.md:111:### Feature 16: Smart Room IoT Occupancy-Driven Dynamic Room Swapper
+  sms_crm_features_research.md:112:- **Domain**: Timetable Scheduling & Resource Allocation
+  sms_crm_features_research.md:113:- **Target Roles**: Campus Facilities Manager, Registrar, Academic Operations 
+Director
+  sms_crm_features_research.md:114:- **Functionality**: Continuously polls IoT occupancy sensors across lecture halls 
+and labs to detect ghost vacancies or overcrowding within the first 15 minutes of a session. Automatically triggers a 
+multi-room optimization workflow to reallocate classes to appropriately sized spaces without disrupting adjacent 
+schedules.
+  sms_crm_features_research.md:115:- **Key Workflow / Data Entities**: 1. IoT sensor detects zero thermal or motion 
+signatures past the grace threshold -> 2. System flags room as underutilized -> 3. Evaluates nearby available spaces 
+using the constraint engine -> 4. Dispatches push notifications to faculty and students with new room details -> 
+Entities: IoT Sensor Node, Room Resource, Class Session, Notification Log.
+  sms_crm_features_research.md:116:
+  sms_crm_features_research.md:117:### Feature 17: AI-Powered Multi-Slot Constraint Satisfaction Exam Hall Allocator
+  sms_crm_features_research.md:118:- **Domain**: Timetable Scheduling & Resource Allocation
+  sms_crm_features_research.md:119:- **Target Roles**: Examination Controller, Academic Scheduler, Campus Security Lead
+  sms_crm_features_research.md:120:- **Functionality**: Utilizes a constraint satisfaction solver to map thousands of 
+students across diverse courses into optimized exam halls while preventing back-to-back testing conflicts and 
+enforcing ADA accessibility requirements. Dynamically calculates optimal seating density layouts to maintain 
+proctor-to-student ratios and minimize inter-row cheating vectors.
+  sms_crm_features_research.md:121:- **Key Workflow / Data Entities**: 1. Import exam roster and student accommodation 
+profiles -> 2. Run CSP solver against available hall capacities and proctor rosters -> 3. Generate seating matrix with 
+seat-to-student assignments -> 4. Publish hall maps and admit-card metadata -> Entities: Exam Roster, Seating Matrix, 
+Exam Hall Resource, Accommodation Profile, Proctor Schedule.
+  sms_crm_features_research.md:122:
+  sms_crm_features_research.md:123:### Feature 18: Faculty Teaching Load Equity & Overtime Auditor
+  sms_crm_features_research.md:124:- **Domain**: Timetable Scheduling & Resource Allocation
+  sms_crm_features_research.md:125:- **Target Roles**: Department Chair, Dean of Academics, Human Resources Director
+  sms_crm_features_research.md:126:- **Functionality**: Aggregates scheduled contact hours, lecture preps, lab 
+supervisions, and advisory duties against institutional union agreements and faculty contracts to audit workload 
+distribution. Automatically flags overburdened instructors, calculates overtime compensation thresholds, and suggests 
+corrective section reassignments.
+  sms_crm_features_research.md:127:- **Key Workflow / Data Entities**: 1. Ingest baseline timetable and contract 
+rulesets -> 2. Calculate weighted load scores per faculty member -> 3. Identify outliers exceeding max weekly 
+threshold -> 4. Recommend section swaps or adjunct support to Department Chair -> Entities: Faculty Profile, Contract 
+Rule, Workload Ledger, Section Assignment, Audit Report.
+  sms_crm_features_research.md:128:
+  sms_crm_features_research.md:129:### Feature 19: Bi-Directional External Calendar & LMS Synchronization Engine
+  sms_crm_features_research.md:130:- **Domain**: Timetable Scheduling & Resource Allocation
+  sms_crm_features_research.md:131:- **Target Roles**: Students, Faculty Members, IT Integration Architect
+  sms_crm_features_research.md:132:- **Functionality**: Maintains real-time, bi-directional synchronization between 
+the institutional master timetable and personal consumer calendars (Google Calendar, Apple iCal, Microsoft Outlook) 
+along with Learning Management Systems (Canvas, Blackboard). Instantly propagates room changes, cancellations, and 
+ad-hoc makeup sessions while respecting privacy masking for sensitive room coordinates.
+  sms_crm_features_research.md:133:- **Key Workflow / Data Entities**: 1. Master schedule event update triggered -> 2. 
+Payload transformed via iCal/CalDAV protocol -> 3. Push delta update to external calendar APIs and LMS webhooks -> 4. 
+Handle conflict or sync failure exceptions -> Entities: Calendar Sync Token, External Provider API, Event Payload, 
+Webhook Subscription, Sync Log.
+  sms_crm_features_research.md:134:
+  sms_crm_features_research.md:135:### Feature 20: Automated Holiday & Emergency Reschedule Propagation Engine
+  sms_crm_features_research.md:136:- **Domain**: Timetable Scheduling & Resource Allocation
+  sms_crm_features_research.md:137:- **Target Roles**: Academic Operations Director, Registrar, Campus Communications 
+Manager
+  sms_crm_features_research.md:138:- **Functionality**: Instantly adjusts institutional timetables when unexpected 
+closures (e.g., severe weather, unscheduled holidays) occur by applying configured day-of-week substitution templates 
+across the academic calendar. Automatically recalculates missing contact hours, updates room reservations, and 
+generates broadcast alerts to prevent scheduling deadlocks.
+  sms_crm_features_research.md:139:- **Key Workflow / Data Entities**: 1. Admin inputs closure date range and 
+substitution rule -> 2. System traverses affected course sessions across calendar -> 3. Re-indexes slots using 
+alternative day template -> 4. Updates room allocations and broadcasts batch reschedule notifications -> Entities: 
+Closure Event, Substitution Template, Reschedule Matrix, Room Booking, Broadcast Notification.
+  sms_crm_features_research.md:140:
+  sms_crm_features_research.md:141:---
+  sms_crm_features_research.md:142:
+  sms_crm_features_research.md:143:## Domain 5: Attendance Tracking & Regulatory Compliance
+  sms_crm_features_research.md:144:
+  sms_crm_features_research.md:145:### Feature 21: AICTE Mandatory 75% Compliance Engine with Normalized 
+Practical-Theory Weighting
+  sms_crm_features_research.md:146:- **Domain**: Attendance Tracking & Regulatory Compliance
+  sms_crm_features_research.md:147:- **Target Roles**: Academic Registrar, Compliance Officer, HODs
+  sms_crm_features_research.md:148:- **Functionality**: Computes aggregate and course-level attendance by applying 
+distinct weight formulas for laboratory sessions versus theory lectures to satisfy AICTE norms. Automatically triggers 
+escalations and shortage alerts when students breach the cumulative 75% threshold.
+  sms_crm_features_research.md:149:- **Key Workflow / Data Entities**: 1. System pulls daily lecture/practical logs 
+from the timetable module. 2. Applies normalization matrix (`Weighted_Attendance = (Theory_Attended * 1 + 
+Practical_Attended * 1.25) / Total_Weighted_Classes`). 3. Evaluates against AICTE rule engine entity. 4. Generates 
+automated email/SMS alerts to parents and student dashboards upon crossing warning boundaries or falling below the 
+threshold. *Entities*: Student, AttendanceLog, CourseWeightConfig, ComplianceRule, NotificationLog.
+  sms_crm_features_research.md:150:
+  sms_crm_features_research.md:151:### Feature 22: Multi-Modal Biometric/RFID & Dynamic Classroom QR Code Ingestion 
+Gateway
+  sms_crm_features_research.md:152:- **Domain**: Attendance Tracking & Regulatory Compliance
+  sms_crm_features_research.md:153:- **Target Roles**: Faculty Members, IT Infrastructure Admin, Campus Security
+  sms_crm_features_research.md:154:- **Functionality**: Ingests real-time hardware logs from entry-gate RFID/biometric 
+readers and pairs them with cryptographically signed, rotating classroom QR codes generated via the faculty mobile 
+app. Reconciles physical campus entry with specific lecture hall check-ins to prevent proxy attendance.
+
+

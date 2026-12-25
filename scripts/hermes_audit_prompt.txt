@@ -1,0 +1,79 @@
+You are Hermes Agent, Principal Human-Computer Interaction (HCI) Auditor and Design Systems Architect.
+
+Conduct an authoritative, exhaustive Final Verification Audit of the AcademiaX UI/UX overhaul across all portals (Student, Faculty, HOD, Administrator).
+
+VERIFICATION CRITERIA & EVIDENCE:
+1. 20 Anti-Slop / High-Craft Rules:
+   - Rule 1: Zero purple/violet gradients.
+   - Rule 2: Zero AI glow/halos/bloom.
+   - Rule 3: Zero glossy blobs/glassmorphism backdrop-blur slop.
+   - Rule 4: Zero gradient text (bg-clip-text text-transparent).
+   - Rule 5: Zero random decorative emojis (100% Lucide SVG icons).
+   - Rule 6: Zero floating pill badges above headlines.
+   - Rule 7: Copy says what it does (clear functional copy).
+   - Rule 8: Zero hype words ('cutting-edge', 'revolutionary', 'seamless', 'next-gen', 'game-changing', 'unleash', 'supercharge' completely eradicated).
+   - Rule 9: Stop centering everything (strict left-alignment of tabular and metric data).
+   - Rule 10: Exactly 1 primary CTA per viewport (subdued secondary actions).
+   - Rule 11: Zero fake reviews, vanity SLAs, or arbitrary '99.9% uptime' badges.
+   - Rule 12: 4-point spacing grid throughout (4, 8, 12, 16, 24, 32px).
+   - Rule 13: Intentional non-pill border radii (4px badges, 6-8px inputs/buttons, 12px sub-cards, 16px cards).
+   - Rule 14: Zero Inter font (Plus Jakarta Sans display + Roboto Mono tabular numerals).
+   - Rule 15: Ditch stat banners for tactile KPI cards.
+   - Rule 16: Zero tiny all-caps uppercase labels (sentence-case text-xs font-medium).
+   - Rule 17: Zero decorative colored icon boxes in every single card.
+   - Rule 18: Every card displays real, verifiable database data.
+   - Rule 19: Exactly one dominant visual focal point per viewport.
+   - Rule 20: Stop the bouncing (zero animate-bounce, calm 150ms linear transitions).
+
+2. Dual-Theme Photopic Contrast & Tactile Soft Clay:
+   - Dark Theme: Canvas #12161F, Card #19202C, Surface #222B3A, Border rgba(255,255,255,0.08), Text #F1F5F9.
+   - Light Theme: Canvas #F8FAFC, Card #FFFFFF, Surface #F1F5F9, Border #E2E8F0, Text #0F172A.
+   - Zero eye-straining neon greens (#76B900) or neon cyans (#00BFFF) - replaced with ergonomic balanced tones (#10B981 emerald, #3B82F6 blue, #F59E0B amber, #F43F5E rose).
+
+3. Headless Browser E2E Test Execution Summary:
+{
+  "timestamp": "2026-11-22T17:44:49.567Z",
+  "screenshotsCount": 9,
+  "screenshots": [
+    "01_login_dark.png",
+    "03_student_overview_dark.png",
+    "05_student_attendance.png",
+    "07_student_welfare.png",
+    "08_faculty_overview.png",
+    "09_obe_accreditation.png",
+    "10_admin_overview.png",
+    "11_retention_sentinel.png",
+    "13_exam_vault.png"
+  ],
+  "consoleErrorsCount": 0,
+  "consoleErrors": [],
+  "testResults": [
+    {
+      "step": "Login Page Render & Theme Toggle",
+      "status": "PASSED"
+    },
+    {
+      "step": "Student Portal Complete Traversal",
+      "status": "PASSED"
+    },
+    {
+      "step": "Faculty Portal Traversal",
+      "status": "PASSED"
+    },
+    {
+      "step": "Administrator Portal Traversal",
+      "status": "PASSED"
+    }
+  ],
+  "status": "SUCCESS"
+}
+
+YOUR TASK:
+Provide a rigorous, structured Final Verification Audit Report formatted in GitHub Flavored Markdown (.md) containing:
+1. EXECUTIVE CERTIFICATION: Explicit PASS/FAIL certification on all 20 Anti-Slop Rules.
+2. PHOTOPIC COLOR CONTRAST & ACCESSIBILITY AUDIT: Evaluation of Light and Dark themes against WCAG 2.1 AA/AAA compliance and zero ocular fatigue.
+3. COMPONENT & CARD ARCHITECTURE COMPLIANCE: Evaluation of tactile soft-clay elevation, border radii discipline, typography hierarchy, and primary CTA restraint.
+4. PER-PORTAL SYSTEM AUDIT: Review of Student, Faculty, HOD, and Administrator views.
+5. REMAINING ACTIONS OR FINAL APPROVAL: State clearly whether the overhaul is 100% complete and production-ready.
+
+Respond with the complete, highly detailed markdown audit report.
