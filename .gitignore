@@ -8,6 +8,8 @@ LOGIN_DETAILS.txt
 node_modules/
 dist/
 dist-server/
+dist-worker/
+.wrangler/
 
 # Runtime SQLite Databases
 data/

@@ -1,3 +1,5 @@
+import { resolveApiUrl } from '../config/api';
+
 /**
  * Authenticated File Download Helper
  * Fetches files using Bearer JWT authentication from localStorage,
@@ -7,6 +9,7 @@ export async function downloadAuthenticatedFile(
   url: string,
   fallbackFilename: string
 ): Promise<boolean> {
+  const targetUrl = resolveApiUrl(url);
   try {
     const token = localStorage.getItem('academia_x_token');
     const headers: Record<string, string> = {};
@@ -14,7 +17,7 @@ export async function downloadAuthenticatedFile(
       headers['Authorization'] = `Bearer ${token}`;
     }
 
-    const res = await fetch(url, { headers });
+    const res = await fetch(targetUrl, { headers });
     if (!res.ok) {
       throw new Error(`Server returned HTTP ${res.status}: ${res.statusText}`);
     }
@@ -46,8 +49,8 @@ export async function downloadAuthenticatedFile(
   } catch (err: any) {
     console.warn('[DOWNLOAD WARNING] Falling back to direct URL navigation:', err.message);
     const token = localStorage.getItem('academia_x_token');
-    const separator = url.includes('?') ? '&' : '?';
-    const fallbackUrl = token ? `${url}${separator}token=${encodeURIComponent(token)}` : url;
+    const separator = targetUrl.includes('?') ? '&' : '?';
+    const fallbackUrl = token ? `${targetUrl}${separator}token=${encodeURIComponent(token)}` : targetUrl;
     window.open(fallbackUrl, '_blank');
     return false;
   }

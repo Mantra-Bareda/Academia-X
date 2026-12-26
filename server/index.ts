@@ -27,24 +27,40 @@ import { errorHandler } from './middleware/errorHandler';
 
 const app = express();
 
-app.use(cors());
+app.use(
+  cors({
+    origin: '*',
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  })
+);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Serve uploaded files statically
+// Serve uploaded files statically (guarded for serverless/Worker runtimes)
 const uploadsDir = path.resolve(process.cwd(), 'uploads');
-if (!fs.existsSync(uploadsDir)) {
-  fs.mkdirSync(uploadsDir, { recursive: true });
-}
-app.use('/uploads', express.static(uploadsDir));
-
-// Ensure DB is initialized
 try {
+  if (!fs.existsSync(uploadsDir)) {
+    fs.mkdirSync(uploadsDir, { recursive: true });
+  }
+  app.use('/uploads', express.static(uploadsDir));
+} catch {
+  // Read-only filesystem in Worker runtime
+}
+
+export function initAllTables(): void {
   initDb();
   initSentinelWorkloadTables();
   initWelfareTables();
-} catch (err: any) {
-  console.warn('[SERVER INIT DB WARNING]', err.message || err);
+}
+
+// Ensure DB is initialized when running in Node (deferred in Cloudflare Workers)
+if (!(globalThis as any).__IS_CF_WORKER__) {
+  try {
+    initAllTables();
+  } catch (err: any) {
+    console.warn('[SERVER INIT DB WARNING]', err.message || err);
+  }
 }
 
 // Health check endpoint

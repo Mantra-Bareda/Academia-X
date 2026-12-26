@@ -1,0 +1,16 @@
+name = "academia-x-api"
+main = "server/worker.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+[alias]
+better-sqlite3 = "./server/db/workerSqliteAdapter.ts"
+
+[durable_objects]
+bindings = [
+  { name = "ACADEMIA_DB_DO", class_name = "AcademiaXRuntime" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AcademiaXRuntime"]
