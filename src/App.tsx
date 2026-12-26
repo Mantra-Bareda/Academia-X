@@ -38,6 +38,7 @@ import { ToastProvider, useToast } from './context/ToastContext';
 import { Login } from './pages/auth/Login';
 import { ActivateAccount } from './pages/auth/ActivateAccount';
 import { ForgotPassword } from './pages/auth/ForgotPassword';
+import { LandingPage } from './pages/public/LandingPage';
 import { AppShell } from './components/layout/AppShell';
 import { StudentOverview } from './pages/student/StudentOverview';
 import { StudentAttendance } from './pages/student/StudentAttendance';
@@ -512,9 +513,41 @@ function MainDashboard() {
   );
 }
 
+type PublicAuthView = 'landing' | 'login' | 'activate' | 'forgot';
+
+function getInitialAuthView(): PublicAuthView {
+  const path = window.location.pathname.toLowerCase();
+  if (path === '/login') return 'login';
+  if (path === '/activate') return 'activate';
+  if (path === '/forgot') return 'forgot';
+  return 'landing';
+}
+
 function AppContent() {
   const { isAuthenticated, isLoading } = useAuth();
-  const [authView, setAuthView] = useState<'login' | 'activate' | 'forgot'>('login');
+  const [authView, setAuthView] = useState<PublicAuthView>(getInitialAuthView);
+
+  const navigateAuth = (view: PublicAuthView) => {
+    setAuthView(view);
+    const targetPath = view === 'landing' ? '/' : `/${view}`;
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState(null, '', targetPath);
+    }
+  };
+
+  useEffect(() => {
+    const onPopState = () => {
+      setAuthView(getInitialAuthView());
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    if (isAuthenticated && window.location.pathname !== '/') {
+      window.history.replaceState(null, '', '/');
+    }
+  }, [isAuthenticated]);
 
   if (isLoading) {
     return (
@@ -529,12 +562,15 @@ function AppContent() {
 
   if (!isAuthenticated) {
     if (authView === 'activate') {
-      return <ActivateAccount onNavigate={setAuthView} />;
+      return <ActivateAccount onNavigate={navigateAuth} />;
     }
     if (authView === 'forgot') {
-      return <ForgotPassword onNavigate={setAuthView} />;
+      return <ForgotPassword onNavigate={navigateAuth} />;
     }
-    return <Login onNavigate={setAuthView} />;
+    if (authView === 'login') {
+      return <Login onNavigate={navigateAuth} />;
+    }
+    return <LandingPage onLoginClick={() => navigateAuth('login')} />;
   }
 
   return <MainDashboard />;

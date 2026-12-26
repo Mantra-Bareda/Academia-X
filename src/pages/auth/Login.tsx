@@ -16,7 +16,7 @@ import { useTheme } from '../../context/ThemeContext';
 import type { UserRole } from '../../types';
 
 interface LoginProps {
-  onNavigate: (view: 'login' | 'activate' | 'forgot') => void;
+  onNavigate: (view: 'landing' | 'login' | 'activate' | 'forgot') => void;
   onSuccessRedirect?: (path: string) => void;
 }
 
@@ -130,6 +130,13 @@ export function Login({ onNavigate, onSuccessRedirect }: LoginProps) {
         </div>
 
         <div className="flex items-center space-x-3">
+          <button
+            type="button"
+            onClick={() => onNavigate('landing')}
+            className="px-3 py-2 rounded-[8px] bg-[var(--color-surface-secondary)] border border-[var(--color-border)] hover:bg-[var(--color-surface-hover)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] text-xs font-medium transition-colors duration-150"
+          >
+            ← Overview
+          </button>
           <button
             id="theme-toggle-btn"
             type="button"

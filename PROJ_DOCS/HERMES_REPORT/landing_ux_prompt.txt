@@ -1,0 +1,28 @@
+You are a Principal UX Researcher and Product Psychologist.
+We are building the public Landing Page at `/` for **AcademiaX** — an Institutional ERP & AI Learning Platform built for Indian engineering institutions.
+
+AUDIENCE & GOAL:
+- Target visitors: (1) Engineering college administrators, faculty, and students evaluating the product; (2) Software engineering hiring managers, recruiters, and companies evaluating the creator's full-stack architecture and product craft.
+- Auth constraint: `ALLOW_SELF_REGISTRATION = NO` (admin-provisioned accounts + interactive demo role login). Expose **Login only** (ZERO Register/Sign-up buttons).
+
+REAL IMPLEMENTED FEATURES IN THE REPO (do NOT invent anything unbuilt):
+1. Multi-Role RBAC Portals (Student, Faculty, HOD, Administrator + delegable TPO/Finance staff privileges) with bcrypt + JWT authentication.
+2. Closed-Loop Academic Telemetry: AICTE 75% attendance / 65% condonation math, faculty batch attendance with in-place editing, and 1-click AI Recovery Study Packs when attendance/CIE drops.
+3. Cost-Controlled AI Study Hub & Tests: Syllabus-locked doubt tutor (3 doubts/min limit), 1-time cached unit notes for students, draft/publish notes for faculty (3/day limit), daily 10-hard-MCQ practice quizzes, KaTeX math rendering, MCQ + subject-aware AI written test grading, and HOD/Admin test & readership analytics.
+4. Multi-Provider AI Gateway: OpenAI + Groq (`GROQ_API`) with dynamic `/models` discovery and automatic model/provider fallback on rate limits.
+5. Institutional Finance, Placements & Safety: Dynamic multi-head fee ledger (Hostel/Transport vs Day Scholar), Placement Drive & 1/day Dual-Pillar Resume ATS Audit, Shamir (3-of-5) Exam Paper Vault, NBA/NAAC OBE CO-PO Attainment, Predictive Dropout Sentinel, Closed-loop QR Emergency Relief Vouchers, and NEP 2020 ABC Pathway.
+6. Tech Stack: React 18, TypeScript, Vite, Tailwind CSS, KaTeX, Node.js, Express, SQLite (`better-sqlite3` WAL, 3NF), PDFKit, QRCode, Playwright E2E.
+
+EXISTING DESIGN SYSTEM:
+- Canvas: `#12161F` (dark) / `#F8FAFC` (light)
+- Surface Primary: `#19202C` (dark) / `#FFFFFF` (light)
+- Surface Secondary: `#222B3A` (dark) / `#F1F5F9` (light)
+- Accents: `#3B82F6` (Blue), `#10B981` (Emerald), `#F59E0B` (Amber), `#F43F5E` (Rose). NO purple/violet gradients, NO glow/blur orbs, NO hype words, NO Inter font (uses Plus Jakarta Sans + Roboto Mono).
+
+DELIVERABLE (concise, actionable, structured):
+Provide your UX & landing-page psychology research covering:
+1. 3-second clarity & above-the-fold asymmetric layout (copy left, concrete visual right) tailored for both institution evaluators and hiring managers.
+2. Exact 6-section architecture (5-7 sections max) with high-retention hierarchy, cognitive load reduction, and zero fake social proof.
+3. Copy angle & exact plain-English headline + ONE primary CTA recommendation.
+4. ONE concrete signature interactive/visual moment grounded in AcademiaX's real core workflow (e.g., interactive role-workflow/closed-loop telemetry preview) that proves engineering depth immediately.
+Keep your answer tight, practical, and directly usable for React implementation.

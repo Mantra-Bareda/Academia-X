@@ -37,6 +37,10 @@ async function runVerification() {
       await page.goto(BASE, { waitUntil: 'networkidle' });
       await page.evaluate(() => localStorage.clear());
       await page.reload({ waitUntil: 'networkidle' });
+      const navLogin = page.locator('#nav-login-btn');
+      if (await navLogin.isVisible().catch(() => false)) {
+        await navLogin.click();
+      }
       await page.click(`button:has-text("${btnText}")`);
       const signInBtn = page.locator('button[type="submit"], button:has-text("Sign in"), button:has-text("Sign In")').first();
       if (await signInBtn.isVisible().catch(() => false)) {
