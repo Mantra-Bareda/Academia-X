@@ -8,6 +8,10 @@ dotenv.config();
 
 let dbInstance: any = null;
 
+export function isCloudflareWorker(): boolean {
+  return typeof (globalThis as any).WebSocketPair !== 'undefined' || Boolean((globalThis as any).__IS_CF_WORKER__);
+}
+
 export function setExternalDb(externalDb: any): void {
   dbInstance = externalDb;
 }
@@ -79,9 +83,9 @@ export function initDb(schemaPath?: string): any {
   const db = getDb();
   const potentialPaths = [
     schemaPath,
-    path.resolve(__dirname, 'schema.sql'),
+    typeof __dirname !== 'undefined' ? path.resolve(__dirname, 'schema.sql') : '',
     path.resolve(process.cwd(), 'server/db/schema.sql'),
-    path.resolve(__dirname, '../../../server/db/schema.sql'),
+    typeof __dirname !== 'undefined' ? path.resolve(__dirname, '../../../server/db/schema.sql') : '',
   ].filter((p): p is string => Boolean(p));
 
   const resolvedSchemaPath = potentialPaths.find((p) => {

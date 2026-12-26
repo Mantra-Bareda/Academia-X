@@ -1,5 +1,5 @@
 import { Router, Response } from 'express';
-import { getDb } from '../db/connection';
+import { getDb, isCloudflareWorker } from '../db/connection';
 import { authenticateJwt } from '../middleware/auth';
 import { AuthenticatedRequest } from '../types/serverTypes';
 import crypto from 'crypto';
@@ -337,7 +337,9 @@ export function initObeTables() {
 }
 
 // Trigger initialization
-initObeTables();
+if (!isCloudflareWorker()) {
+  initObeTables();
+}
 
 function getDepartmentPOs(db: any, department: string) {
   let pos = db.prepare('SELECT * FROM obe_program_outcomes WHERE department = ? ORDER BY code ASC').all(department);

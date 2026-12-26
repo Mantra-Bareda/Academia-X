@@ -3,7 +3,7 @@ import cors from 'cors';
 import path from 'path';
 import fs from 'fs';
 import config from './config';
-import { getDb, initDb } from './db/connection';
+import { getDb, initDb, isCloudflareWorker } from './db/connection';
 import authRouter from './routes/auth.routes';
 import studentRouter from './routes/student.routes';
 import facultyRouter from './routes/faculty.routes';
@@ -16,8 +16,8 @@ import financeRouter from './routes/finance.routes';
 import certificatesRouter from './routes/certificates.routes';
 import campusServicesRouter from './routes/campusServices.routes';
 import placementRouter from './routes/placement.routes';
-import obeRouter from './routes/obe.routes';
-import examCryptoRouter from './routes/examCrypto.routes';
+import obeRouter, { initObeTables } from './routes/obe.routes';
+import examCryptoRouter, { initExamCryptoTables } from './routes/examCrypto.routes';
 import sentinelWorkloadRouter, { initSentinelWorkloadTables } from './routes/sentinelWorkload.routes';
 import welfareVoucherRouter, { initWelfareTables } from './routes/welfareVoucher.routes';
 import aiRouter from './routes/ai.routes';
@@ -50,12 +50,14 @@ try {
 
 export function initAllTables(): void {
   initDb();
+  initObeTables();
+  initExamCryptoTables();
   initSentinelWorkloadTables();
   initWelfareTables();
 }
 
 // Ensure DB is initialized when running in Node (deferred in Cloudflare Workers)
-if (!(globalThis as any).__IS_CF_WORKER__) {
+if (!isCloudflareWorker()) {
   try {
     initAllTables();
   } catch (err: any) {
@@ -129,24 +131,26 @@ app.use('/api/study', studyHubRouter);
 // Central Error Handler for API routes
 app.use(errorHandler);
 
-// Serve frontend static assets if dist exists
-const distPath = path.resolve(__dirname, '../../dist');
-const altDistPath = path.resolve(__dirname, '../dist');
-const finalDistPath = fs.existsSync(distPath) ? distPath : (fs.existsSync(altDistPath) ? altDistPath : null);
+// Serve frontend static assets if dist exists (Node runtime only)
+if (!isCloudflareWorker() && typeof __dirname !== 'undefined') {
+  const distPath = path.resolve(__dirname, '../../dist');
+  const altDistPath = path.resolve(__dirname, '../dist');
+  const finalDistPath = fs.existsSync(distPath) ? distPath : (fs.existsSync(altDistPath) ? altDistPath : null);
 
-if (finalDistPath) {
-  app.use(express.static(finalDistPath));
-  app.get('*', (req, res, next) => {
-    if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
-      return next();
-    }
-    res.sendFile(path.join(finalDistPath, 'index.html'));
-  });
+  if (finalDistPath) {
+    app.use(express.static(finalDistPath));
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
+        return next();
+      }
+      res.sendFile(path.join(finalDistPath, 'index.html'));
+    });
+  }
 }
 
 let server: any = null;
 
-if (process.env.NODE_ENV !== 'test' && require.main === module) {
+if (!isCloudflareWorker() && process.env.NODE_ENV !== 'test' && typeof require !== 'undefined' && require.main === module) {
   server = app.listen(config.port, () => {
     console.log(`[AcademiaX Server] Listening on http://localhost:${config.port}`);
   });

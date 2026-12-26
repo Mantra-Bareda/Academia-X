@@ -1,5 +1,5 @@
 import { Router, Response } from 'express';
-import { getDb } from '../db/connection';
+import { getDb, isCloudflareWorker } from '../db/connection';
 import { authenticateJwt } from '../middleware/auth';
 import { AuthenticatedRequest } from '../types/serverTypes';
 import crypto from 'crypto';
@@ -392,7 +392,9 @@ export function initExamCryptoTables() {
 }
 
 // Initialize on load
-initExamCryptoTables();
+if (!isCloudflareWorker()) {
+  initExamCryptoTables();
+}
 
 // ============================================================================
 // 3. EXAM VAULT REST API ENDPOINTS
