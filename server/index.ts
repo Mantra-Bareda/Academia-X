@@ -65,6 +65,20 @@ if (!isCloudflareWorker()) {
   }
 }
 
+// Root API status endpoint when running as standalone Worker/API without static bundle
+if (isCloudflareWorker()) {
+  app.get('/', (_req, res) => {
+    res.json({
+      status: 'ok',
+      service: 'academia-x-api',
+      runtime: 'cloudflare-workers-durable-object',
+      healthEndpoint: '/api/health',
+      docs: 'See /api/health for database diagnostics or open the AcademiaX frontend URL.',
+      timestamp: new Date().toISOString(),
+    });
+  });
+}
+
 // Health check endpoint
 app.get('/api/health', (req, res) => {
   try {

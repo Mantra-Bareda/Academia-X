@@ -23,7 +23,7 @@
 | Component | Hosting Platform | Live URL | Branch / Auto-Deploy | Notes / Runtime Behavior |
 | :--- | :--- | :--- | :--- | :--- |
 | **Frontend (SPA)** | Cloudflare Pages *(target)* | `Pending GitHub OAuth authorization` | `main` (`Mantra-Bareda/Academia-X`) | Built via `npm run build:client` (`dist/`); uses `public/_redirects` (`/* /index.html 200`) for client-side route fallback and `VITE_API_URL` for API routing. |
-| **Backend API** | Cloudflare Workers | `https://academia-x-api.orewamdl29.workers.dev` | Deployed from `main` via `wrangler.toml` (`server/worker.ts`) | Runs Express routes inside a Cloudflare Durable Object (`AcademiaXRuntime`) via Node HTTP stream bridging (`dispatchToExpress`). |
+| **Backend API** | Cloudflare Workers | `https://academia-x-api.academiax.workers.dev` | Deployed from `main` via `wrangler.toml` (`server/worker.ts`) | Runs Express routes inside a Cloudflare Durable Object (`AcademiaXRuntime`) via Node HTTP stream bridging (`dispatchToExpress`). |
 | **Database** | Cloudflare Durable Objects SQLite | Bound internally (`ACADEMIA_DB_DO`) | Managed with `academia-x-api` Worker (`v1` SQLite migration) | Production Worker uses `ctx.storage.sql` through `server/db/workerSqliteAdapter.ts`; local Node mode uses `better-sqlite3` (WAL mode) at `./data/academia_x.db`. |
 | **Authentication** | Self-hosted (`academia-x-api`) | Served at `/api/auth/*` | Deployed with backend | Stateless HS256 JWT (`jsonwebtoken`) + `bcryptjs` password hashes stored in `users`. |
 | **File / Asset Storage** | Node local FS (`./uploads`) / SQLite text | Served from Worker/Node | N/A | Node runtime serves static `./uploads` directory; Cloudflare Worker mode runs read-only FS with zero-`fs` pure-JS PDF generation (`workerPdfkitShim.ts`). |
@@ -192,7 +192,7 @@ Academia-X/
 | `TELEGRAM_BOT_TOKEN` | Local Node & Cloudflare Worker | Optional Telegram Bot token used by `/api/admin/notifications/broadcast` to dispatch institutional alerts. |
 | `STRIPE_SECRET_KEY` | Local Node & Cloudflare Worker | Optional payment integration key read into `server/config.ts` (reserved for external Stripe webhooks). |
 | `DATABASE_URL` | Local Node Backend | Local SQLite file URI (defaults to `sqlite:./data/academia_x.db`; Cloudflare Worker uses Durable Object `ACADEMIA_DB_DO` instead). |
-| `VITE_API_URL` | Cloudflare Pages Frontend *(build-time)* | Public HTTPS origin of the deployed Cloudflare Worker (`https://academia-x-api.orewamdl29.workers.dev`) injected into the Vite bundle so `/api/*` requests target the Worker instead of localhost. |
+| `VITE_API_URL` | Cloudflare Pages Frontend *(build-time)* | Public HTTPS origin of the deployed Cloudflare Worker (`https://academia-x-api.academiax.workers.dev`) injected into the Vite bundle so `/api/*` requests target the Worker instead of localhost. |
 
 ---
 
@@ -245,6 +245,7 @@ npx wrangler deploy
 
 | Date | Change Summary | Files Touched |
 | :--- | :--- | :--- |
+| **2026-12-26** | Added `GET /` root status endpoint on Worker (`200 OK` JSON instead of 404), switched Cloudflare `workers.dev` subdomain to `academiax.workers.dev` (`https://academia-x-api.academiax.workers.dev`), and synced `PROJECT_DETAILS.md`. | `server/index.ts`, `PROJECT_DETAILS.md` |
 | **2026-12-26** | Created authoritative `PROJECT_DETAILS.md` and `AGENTS.md` with permanent documentation maintenance rules synced to the live codebase and Cloudflare Worker architecture. | `PROJECT_DETAILS.md`, `AGENTS.md` |
 | **2026-12-26** | Completed Cloudflare Worker Durable Object Express bridge (`dispatchToExpress`), Worker `iconv-lite`/`pdfkit` shims, DO seeding (`workerSeed.ts`), CORS updates, and live Worker deployment (`academia-x-api`). | `server/worker.ts`, `server/db/workerIconvShim.ts`, `server/db/workerPdfkitShim.ts`, `server/db/workerSeed.ts`, `server/db/connection.ts`, `server/index.ts`, `server/routes/obe.routes.ts`, `server/routes/examCrypto.routes.ts`, `wrangler.toml` |
 | **2026-12-26** | Added Cloudflare Durable Objects SQLite adapter (`workerSqliteAdapter.ts`), frontend `VITE_API_URL` fetch interceptor (`src/config/api.ts`), and Cloudflare Pages SPA `_redirects`. | `src/config/api.ts`, `src/main.tsx`, `src/utils/downloadHelper.ts`, `public/_redirects`, `server/db/workerSqliteAdapter.ts`, `server/db/schemaSql.ts`, `server/cloudflare.d.ts`, `wrangler.toml` |
