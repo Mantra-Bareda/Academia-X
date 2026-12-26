@@ -22,7 +22,7 @@
 
 | Component | Hosting Platform | Live URL | Branch / Auto-Deploy | Notes / Runtime Behavior |
 | :--- | :--- | :--- | :--- | :--- |
-| **Frontend (SPA)** | Cloudflare Pages *(target)* | `Pending GitHub OAuth authorization` | `main` (`Mantra-Bareda/Academia-X`) | Built via `npm run build:client` (`dist/`); uses `public/_redirects` (`/* /index.html 200`) for client-side route fallback and `VITE_API_URL` for API routing. |
+| **Frontend (SPA)** | Cloudflare Pages | `https://academia-x.pages.dev` | `main` (`Mantra-Bareda/Academia-X`, Auto-Deploy Enabled) | Built via `npm run build:client` (`dist/`); uses `public/_redirects` (`/* /index.html 200`) for client-side route fallback and `VITE_API_URL` (`https://academia-x-api.academiax.workers.dev`) for API routing. |
 | **Backend API** | Cloudflare Workers | `https://academia-x-api.academiax.workers.dev` | Deployed from `main` via `wrangler.toml` (`server/worker.ts`) | Runs Express routes inside a Cloudflare Durable Object (`AcademiaXRuntime`) via Node HTTP stream bridging (`dispatchToExpress`). |
 | **Database** | Cloudflare Durable Objects SQLite | Bound internally (`ACADEMIA_DB_DO`) | Managed with `academia-x-api` Worker (`v1` SQLite migration) | Production Worker uses `ctx.storage.sql` through `server/db/workerSqliteAdapter.ts`; local Node mode uses `better-sqlite3` (WAL mode) at `./data/academia_x.db`. |
 | **Authentication** | Self-hosted (`academia-x-api`) | Served at `/api/auth/*` | Deployed with backend | Stateless HS256 JWT (`jsonwebtoken`) + `bcryptjs` password hashes stored in `users`. |
@@ -61,7 +61,7 @@
 
 - **Password Reset OTP (`src/pages/auth/ForgotPassword.tsx`):** The UI currently simulates the 6-digit OTP verification flow client-side; no backend email/SMTP password-reset endpoint is wired yet.
 - **Optional External Adapters (`STRIPE_SECRET_KEY`, `TELEGRAM_BOT_TOKEN`, `DATABASE_URL`):** Declared in `server/config.ts` and `.env.example`. Broadcast notifications invoke the Telegram Bot API if `TELEGRAM_BOT_TOKEN` is set (and otherwise store in-app notifications); fee payments and admissions fees update SQLite records directly without Stripe Checkout webhooks; `DATABASE_URL` specifies the SQLite path in Node mode while production runs on Cloudflare Durable Objects SQLite.
-- **Cloudflare Pages Git Connection:** The frontend static build, `VITE_API_URL` resolver, and `_redirects` SPA fallback are ready on `main`, awaiting initial Cloudflare Pages project creation + GitHub OAuth authorization in Cloudflare Dashboard.
+- **Cloudflare Pages + Workers Production Wiring:** Frontend SPA (`https://academia-x.pages.dev`, auto-deploy on `main`) connects directly to the Cloudflare Worker API (`https://academia-x-api.academiax.workers.dev`) via `VITE_API_URL`.
 
 ---
 
@@ -245,6 +245,7 @@ npx wrangler deploy
 
 | Date | Change Summary | Files Touched |
 | :--- | :--- | :--- |
+| **2026-12-26** | Connected GitHub monorepo to Cloudflare Pages (`https://academia-x.pages.dev`) with `VITE_API_URL=https://academia-x-api.academiax.workers.dev` and `main` auto-deploy enabled; updated live deployment table. | `PROJECT_DETAILS.md` |
 | **2026-12-26** | Added `GET /` root status endpoint on Worker (`200 OK` JSON instead of 404), switched Cloudflare `workers.dev` subdomain to `academiax.workers.dev` (`https://academia-x-api.academiax.workers.dev`), and synced `PROJECT_DETAILS.md`. | `server/index.ts`, `PROJECT_DETAILS.md` |
 | **2026-12-26** | Created authoritative `PROJECT_DETAILS.md` and `AGENTS.md` with permanent documentation maintenance rules synced to the live codebase and Cloudflare Worker architecture. | `PROJECT_DETAILS.md`, `AGENTS.md` |
 | **2026-12-26** | Completed Cloudflare Worker Durable Object Express bridge (`dispatchToExpress`), Worker `iconv-lite`/`pdfkit` shims, DO seeding (`workerSeed.ts`), CORS updates, and live Worker deployment (`academia-x-api`). | `server/worker.ts`, `server/db/workerIconvShim.ts`, `server/db/workerPdfkitShim.ts`, `server/db/workerSeed.ts`, `server/db/connection.ts`, `server/index.ts`, `server/routes/obe.routes.ts`, `server/routes/examCrypto.routes.ts`, `wrangler.toml` |
