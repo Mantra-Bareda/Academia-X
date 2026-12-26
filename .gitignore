@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+LOGIN_DETAILS.txt
 
 # Dependencies & Build Outputs
 node_modules/

@@ -601,7 +601,7 @@ export function LandingPage({ onLoginClick }: LandingPageProps) {
                 Explore the live platform with pre-provisioned institutional roles
               </h2>
               <p className="text-sm text-[var(--color-text-secondary)]">
-                Accounts are institutionally provisioned (no public sign-up). Use the Sign In portal to test Student, Faculty, HOD, and Administrator workflows with 1-click demo credentials or your university Enrollment ID.
+                Accounts are institutionally provisioned (no public sign-up). Sign in using your assigned university email address or Enrollment ID to access Student, Faculty, HOD, or Administrator workflows.
               </p>
             </div>
 

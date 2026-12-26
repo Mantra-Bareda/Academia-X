@@ -33,7 +33,7 @@ async function runVerification() {
     const pageErrors: string[] = [];
     page.on('pageerror', (err) => pageErrors.push(err.message));
 
-    const loginAs = async (btnText: string) => {
+    const loginAs = async (email: string) => {
       await page.goto(BASE, { waitUntil: 'networkidle' });
       await page.evaluate(() => localStorage.clear());
       await page.reload({ waitUntil: 'networkidle' });
@@ -41,17 +41,15 @@ async function runVerification() {
       if (await navLogin.isVisible().catch(() => false)) {
         await navLogin.click();
       }
-      await page.click(`button:has-text("${btnText}")`);
-      const signInBtn = page.locator('button[type="submit"], button:has-text("Sign in"), button:has-text("Sign In")').first();
-      if (await signInBtn.isVisible().catch(() => false)) {
-        await signInBtn.click();
-      }
+      await page.fill('#login-id-input', email);
+      await page.fill('#password-input', 'Pass123!');
+      await page.click('#sign-in-submit-btn');
       await page.waitForSelector('aside', { timeout: 10000 });
       await page.waitForTimeout(700);
     };
 
     // 1. Login as Student (Aryan Sharma)
-    await loginAs('Aryan Sharma');
+    await loginAs('aryan.sharma@college.ac.in');
     await page.waitForSelector('text=Academic Status & Attendance Health', { timeout: 10000 });
     await page.waitForTimeout(800);
 
@@ -111,13 +109,13 @@ async function runVerification() {
     console.log('[PASS] Student Fee Ledger: populated');
 
     // 8. Switch to Faculty
-    await loginAs('Dr. Radhika Nair');
+    await loginAs('radhika.nair@college.ac.in');
     const facText = await page.textContent('body');
     assert(facText?.includes('CS501') || facText?.includes('Attendance'), 'Faculty dashboard loaded cleanly');
     console.log('[PASS] Faculty Dashboard: loaded cleanly');
 
     // 9. Switch to HOD
-    await loginAs('HOD');
+    await loginAs('ks.venkatesh@college.ac.in');
     const hodText = await page.textContent('body');
     assert(hodText?.includes('Department') || hodText?.includes('Risk') || hodText?.includes('Intelligence'), 'HOD dashboard loaded cleanly');
     console.log('[PASS] HOD Dashboard: loaded cleanly');

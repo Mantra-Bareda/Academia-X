@@ -11,9 +11,8 @@ import {
   Building2,
   BookOpen,
 } from 'lucide-react';
-import { useAuth, SEED_PERSONAS } from '../../context/AuthContext';
+import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
-import type { UserRole } from '../../types';
 
 interface LoginProps {
   onNavigate: (view: 'landing' | 'login' | 'activate' | 'forgot') => void;
@@ -24,51 +23,11 @@ export function Login({ onNavigate, onSuccessRedirect }: LoginProps) {
   const { login } = useAuth();
   const { theme, toggleTheme } = useTheme();
 
-  const [loginId, setLoginId] = useState('aryan.sharma@college.ac.in');
-  const [password, setPassword] = useState('Pass123!');
+  const [loginId, setLoginId] = useState('');
+  const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [activeRoleFill, setActiveRoleFill] = useState<UserRole | null>('STUDENT');
-
-  const demoRoles = [
-    {
-      role: 'STUDENT' as UserRole,
-      label: 'Student',
-      persona: SEED_PERSONAS.find((p) => p.role === 'STUDENT') || {
-        name: 'Aryan Sharma',
-        id: '25ENG3CAI1025',
-        email: 'aryan.sharma@college.ac.in',
-      },
-    },
-    {
-      role: 'FACULTY' as UserRole,
-      label: 'Faculty',
-      persona: SEED_PERSONAS.find((p) => p.role === 'FACULTY') || {
-        name: 'Dr. Radhika Nair',
-        id: 'FAC-CSE-042',
-        email: 'radhika.nair@college.ac.in',
-      },
-    },
-    {
-      role: 'HOD' as UserRole,
-      label: 'HOD',
-      persona: SEED_PERSONAS.find((p) => p.role === 'HOD') || {
-        name: 'Prof. K. S. Venkatesh',
-        id: 'HOD-CSE-001',
-        email: 'ks.venkatesh@college.ac.in',
-      },
-    },
-    {
-      role: 'ADMINISTRATOR' as UserRole,
-      label: 'Admin',
-      persona: SEED_PERSONAS.find((p) => p.role === 'ADMINISTRATOR') || {
-        name: 'Dr. S. Ramanujan',
-        id: 'ADM-INST-001',
-        email: 'admin@college.ac.in',
-      },
-    },
-  ];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -93,16 +52,6 @@ export function Login({ onNavigate, onSuccessRedirect }: LoginProps) {
       setErrorMessage('Network connection error. Offline fallback activated.');
     } finally {
       setIsLoading(false);
-    }
-  };
-
-  const handleRoleQuickFill = (role: UserRole) => {
-    setActiveRoleFill(role);
-    const persona = SEED_PERSONAS.find((p) => p.role === role);
-    if (persona) {
-      setLoginId(persona.email);
-      setPassword('Pass123!');
-      setErrorMessage(null);
     }
   };
 
@@ -242,54 +191,6 @@ export function Login({ onNavigate, onSuccessRedirect }: LoginProps) {
             </div>
           )}
 
-          {/* Role Switch Selector for Demo Evaluation */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-[var(--color-text-secondary)]">
-                Evaluation demo personas
-              </span>
-              <span className="text-[11px] font-mono text-[var(--color-text-muted)]">
-                Default: Pass123!
-              </span>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {demoRoles.map(({ role, persona, label }) => {
-                const isSelected = activeRoleFill === role;
-                return (
-                  <button
-                    key={role}
-                    type="button"
-                    onClick={() => handleRoleQuickFill(role)}
-                    className={`p-2.5 rounded-[6px] border text-left transition-all duration-150 ${
-                      isSelected
-                        ? 'bg-[var(--color-surface-secondary)] border-[#3B82F6] shadow-sm'
-                        : 'bg-[var(--color-surface-secondary)]/40 border-[var(--color-border)] hover:bg-[var(--color-surface-secondary)] hover:border-[var(--color-border)]'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between mb-1">
-                      <span
-                        className={`text-[10px] font-medium px-1.5 py-0.5 rounded-[4px] ${
-                          isSelected
-                            ? 'bg-[#3B82F6]/15 text-[#3B82F6]'
-                            : 'bg-[var(--color-canvas)] text-[var(--color-text-secondary)]'
-                        }`}
-                      >
-                        {label}
-                      </span>
-                    </div>
-                    <p className="text-xs font-semibold truncate text-[var(--color-text-primary)]">
-                      {persona.name}
-                    </p>
-                    <p className="text-[11px] font-mono text-[var(--color-text-muted)] truncate">
-                      {persona.id}
-                    </p>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
           {/* Login Form */}
           <form onSubmit={handleSubmit} className="space-y-4 pt-1">
             <div className="space-y-1.5">
@@ -305,7 +206,7 @@ export function Login({ onNavigate, onSuccessRedirect }: LoginProps) {
                   type="text"
                   value={loginId}
                   onChange={(e) => setLoginId(e.target.value)}
-                  placeholder="e.g. aryan.sharma@college.ac.in or 25ENG3CAI1025"
+                  placeholder="Enter your institutional email or ID"
                   required
                   className="w-full px-3.5 py-2.5 pr-10 rounded-[6px] bg-[var(--color-canvas)] border border-[var(--color-border)] text-xs font-mono text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] focus:outline-none focus:border-[#3B82F6] focus:ring-1 focus:ring-[#3B82F6] transition-all duration-150"
                 />
