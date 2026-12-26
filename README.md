@@ -85,3 +85,9 @@ npm run build
   ```bash
   npx tsx scripts/verify_all_pages_live.ts
   ```
+
+---
+
+## Documentation & Cloudflare Architecture
+
+For the full verified API/feature inventory, Cloudflare Workers + Durable Objects SQLite backend details, Cloudflare Pages deployment configuration, RBAC permission matrix, environment variable table, and changelog, see [`PROJECT_DETAILS.md`](./PROJECT_DETAILS.md).
