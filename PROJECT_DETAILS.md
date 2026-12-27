@@ -1,6 +1,6 @@
 # AcademiaX — Project Details & Architecture Reference
 
-**Last Updated:** 2026-12-26
+**Last Updated:** 2026-12-27
 
 ---
 
@@ -20,13 +20,13 @@
 
 ## 2. Deployment & Live Links
 
-| Component | Hosting Platform | Live URL | Branch / Auto-Deploy | Notes / Runtime Behavior |
+| Component | Hosting Platform | Live URL | Branch / Auto-Deploy | Keep-Alive / Uptime & Runtime Behavior |
 | :--- | :--- | :--- | :--- | :--- |
-| **Frontend (SPA)** | Cloudflare Pages | `https://academia-x.pages.dev` | `main` (`Mantra-Bareda/Academia-X`, Auto-Deploy Enabled) | Built via `npm run build:client` (`dist/`); uses `public/_redirects` (`/* /index.html 200`) for client-side route fallback and `VITE_API_URL` (`https://academia-x-api.academiax.workers.dev`) for API routing. |
-| **Backend API** | Cloudflare Workers | `https://academia-x-api.academiax.workers.dev` | Deployed from `main` via `wrangler.toml` (`server/worker.ts`) | Runs Express routes inside a Cloudflare Durable Object (`AcademiaXRuntime`) via Node HTTP stream bridging (`dispatchToExpress`). |
-| **Database** | Cloudflare Durable Objects SQLite | Bound internally (`ACADEMIA_DB_DO`) | Managed with `academia-x-api` Worker (`v1` SQLite migration) | Production Worker uses `ctx.storage.sql` through `server/db/workerSqliteAdapter.ts`; local Node mode uses `better-sqlite3` (WAL mode) at `./data/academia_x.db`. |
-| **Authentication** | Self-hosted (`academia-x-api`) | Served at `/api/auth/*` | Deployed with backend | Stateless HS256 JWT (`jsonwebtoken`) + `bcryptjs` password hashes stored in `users`. |
-| **File / Asset Storage** | Node local FS (`./uploads`) / SQLite text | Served from Worker/Node | N/A | Node runtime serves static `./uploads` directory; Cloudflare Worker mode runs read-only FS with zero-`fs` pure-JS PDF generation (`workerPdfkitShim.ts`). |
+| **Frontend (SPA)** | Cloudflare Pages | `https://academia-x.pages.dev` | `main` (`Mantra-Bareda/Academia-X`, Auto-Deploy Enabled) | Always-on Cloudflare edge CDN (no sleep/cold spin-down); built via `npm run build:client` (`dist/`) with `public/_redirects` (`/* /index.html 200`) and `VITE_API_URL`. |
+| **Backend API** | Cloudflare Workers | `https://academia-x-api.academiax.workers.dev` | Deployed from `main` via `wrangler.toml` (`server/worker.ts`) | Serverless edge Worker + Durable Object (`AcademiaXRuntime`) with no idle sleep penalty; runs Express routes via Node stream bridge (`dispatchToExpress`). |
+| **Database** | Cloudflare Durable Objects SQLite | Bound internally (`ACADEMIA_DB_DO`) | Managed with `academia-x-api` Worker (`v1` SQLite migration) | Persistent transactional storage (`ctx.storage.sql`) via `server/db/workerSqliteAdapter.ts`; local Node mode uses `better-sqlite3` (WAL mode) at `./data/academia_x.db`. |
+| **Authentication** | Self-hosted (`academia-x-api`) | Served at `/api/auth/*` | Deployed with backend | Stateless HS256 JWT (`jsonwebtoken`, 7-day expiry) + `bcryptjs` password hashes stored in `users`; always available with the backend Worker. |
+| **File / Asset Storage** | Node local FS (`./uploads`) / SQLite text | Served from Worker/Node | N/A | Node runtime serves static `./uploads`; Cloudflare Worker mode uses zero-`fs` pure-JS PDF generation (`workerPdfkitShim.ts`) and SQLite persistence. |
 
 > **Repository Visibility:** Public (`Mantra-Bareda/Academia-X`). All sensitive keys live exclusively in local `.env` (gitignored) and encrypted Cloudflare Worker secrets.
 
@@ -57,11 +57,11 @@
 - **Campus Living, Admissions, Timetable & Certificate Vault:** Endpoints for hostel/mess rebates, library borrow/renew, transport passes, admissions leads/seat matrix/KYC/enrollment, weekly room/slot swaps, and verifiable certificate requests/PDF generation.
 - **Institutional Administration:** User CRUD, CSV bulk account provisioning, curriculum/unit editor, global policy editor, and campus notification broadcasts.
 
-### Planned / Simulated / Pending Integration Notes
+### Planned / Simulated / Optional Integration Notes
 
 - **Password Reset OTP (`src/pages/auth/ForgotPassword.tsx`):** The UI currently simulates the 6-digit OTP verification flow client-side; no backend email/SMTP password-reset endpoint is wired yet.
 - **Optional External Adapters (`STRIPE_SECRET_KEY`, `TELEGRAM_BOT_TOKEN`, `DATABASE_URL`):** Declared in `server/config.ts` and `.env.example`. Broadcast notifications invoke the Telegram Bot API if `TELEGRAM_BOT_TOKEN` is set (and otherwise store in-app notifications); fee payments and admissions fees update SQLite records directly without Stripe Checkout webhooks; `DATABASE_URL` specifies the SQLite path in Node mode while production runs on Cloudflare Durable Objects SQLite.
-- **Cloudflare Pages + Workers Production Wiring:** Frontend SPA (`https://academia-x.pages.dev`, auto-deploy on `main`) connects directly to the Cloudflare Worker API (`https://academia-x-api.academiax.workers.dev`) via `VITE_API_URL`.
+- **Cloudflare R2 Object Storage (Roadmap):** Binary file uploads in `/uploads` currently run on Node's local disk; Worker deployments operate read-only without an attached R2 bucket yet.
 
 ---
 
@@ -245,6 +245,7 @@ npx wrangler deploy
 
 | Date | Change Summary | Files Touched |
 | :--- | :--- | :--- |
+| **2026-12-27** | Refined `PROJECT_DETAILS.md` Section 2/3 uptime and planned-items notes and synced `README.md` with live Cloudflare Pages and Worker links. | `PROJECT_DETAILS.md`, `README.md` |
 | **2026-12-26** | Connected GitHub monorepo to Cloudflare Pages (`https://academia-x.pages.dev`) with `VITE_API_URL=https://academia-x-api.academiax.workers.dev` and `main` auto-deploy enabled; updated live deployment table. | `PROJECT_DETAILS.md` |
 | **2026-12-26** | Added `GET /` root status endpoint on Worker (`200 OK` JSON instead of 404), switched Cloudflare `workers.dev` subdomain to `academiax.workers.dev` (`https://academia-x-api.academiax.workers.dev`), and synced `PROJECT_DETAILS.md`. | `server/index.ts`, `PROJECT_DETAILS.md` |
 | **2026-12-26** | Created authoritative `PROJECT_DETAILS.md` and `AGENTS.md` with permanent documentation maintenance rules synced to the live codebase and Cloudflare Worker architecture. | `PROJECT_DETAILS.md`, `AGENTS.md` |

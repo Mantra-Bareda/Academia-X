@@ -2,6 +2,10 @@
 
 **AcademiaX** is a full-stack College Management and AI-Powered Learning Platform designed for Indian engineering institutions. It unifies institutional administration (AICTE attendance tracking, continuous internal evaluation, dynamic fee ledgers, placements, and NBA/NAAC Outcome-Based Education) with syllabus-grounded AI study tools, automated grading, and predictive student retention alerts.
 
+### Live Deployment (Cloudflare)
+- **Frontend (Cloudflare Pages):** `https://academia-x.pages.dev` *(auto-deployed from `main`)*
+- **Backend API (Cloudflare Workers + Durable Objects SQLite):** `https://academia-x-api.academiax.workers.dev` ([Health Check](https://academia-x-api.academiax.workers.dev/api/health))
+
 ---
 
 ## Key Features & USPs
@@ -25,8 +29,9 @@
 
 - **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Lucide Icons, KaTeX
 - **Backend:** Node.js, Express, TypeScript, Zod, JWT (`jsonwebtoken`), `bcryptjs`, PDFKit, `qrcode`
-- **Database:** SQLite (`better-sqlite3` with WAL mode and 3NF relational schema)
+- **Database:** SQLite (`better-sqlite3` with WAL mode locally; Cloudflare Durable Objects `ctx.storage.sql` in production)
 - **AI Integration:** OpenAI-compatible & Groq REST APIs with dynamic `/models` discovery and fallback
+- **Deployment:** Cloudflare Pages (frontend SPA) & Cloudflare Workers + Wrangler (backend API)
 - **Testing:** Playwright headless browser E2E & API integration suites
 
 ---
